@@ -417,6 +417,16 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
     applyDealRules(decision, contactId, env);
     if (decision.deal !== "qualified" && PROMISED_NUMBERS.test(decision.reply || "")) decision.reply = ""; // never send an empty promise
   }
+  // Zack 2026-11-30: the bot asked an agent "could she do something in the high $90s?", then the calculator's
+  // max came out at $40k. The bot must never put a price or range on the table; only Zack's offers do.
+  // Echoing the agent's own number is fine; any other dollar figure gets the reply rewritten.
+  const ours = ourPriceNumbers(decision.reply || "", thread);
+  if (ours.length) {
+    console.log("bot named a price, rewriting", contactId, ours, decision.reply);
+    decision = (await nextReply(thread, contact, env, false, "", NO_PRICE_FIX.replace("{{REPLY}}", decision.reply))) ?? decision;
+    applyDealRules(decision, contactId, env);
+    if (ourPriceNumbers(decision.reply || "", thread).length) decision.reply = "Got it, thanks. What does the seller need to walk away with?";
+  }
   if (decision.optout) {
     await optOut(contactId, env, last.body);
     return true;
@@ -517,6 +527,23 @@ const NO_PROMISE_FIX = `Your draft was: "{{REPLY}}". Don't tell the agent you'll
 // "I'll run the numbers", "let me crunch numbers", "I'll get you an offer", "get back to you with a number" ...
 const PROMISED_NUMBERS =
   /\b(run(ning)?|crunch(ing)?|work(ing)? up|put together|look(ing)? at) (the |some )?(numbers|comps|an offer|a number|figures)\b|\b(get|send|have) (you |back to you with |over )?(an offer|a number|my number|numbers|an? (cash )?offer)\b|\bget back to you (shortly |soon |today |tomorrow )?with\b/i;
+
+const NO_PRICE_FIX = `Your draft reply was: "{{REPLY}}". It names or suggests a price or range (like "high $90s" or "$85k") that the agent didn't say. Never put a number on the table: only Zack's offers do that, after he runs the numbers, and a number now can be far from his offer. Rewrite it without any price, range or percentage of your own. You can still ask what the seller needs to walk away with, or if they have flexibility.`;
+
+/** Dollar figures in our draft reply that the agent never said (e.g. "high $90s", "$85k"). Empty = fine. */
+function ourPriceNumbers(reply: string, thread: Sms[]): string[] {
+  const theirs = thread.filter((m) => m.direction === "inbound" || /purchase price|my offer/i.test(m.body)).map((m) => m.body).join(" ").toLowerCase().replace(/,/g, "");
+  const val = (n: string, k?: string) => { const x = parseFloat(n) * (k ? 1000 : 1); return x < 1000 ? x * 1000 : x; };
+  const said = new Set([...theirs.matchAll(/\$?\s*(\d+(?:\.\d+)?)\s*(k)?\b/g)].map((m) => val(m[1], m[2])).filter((x) => x >= 10000));
+  const out: string[] = [];
+  const t = reply.toLowerCase().replace(/,/g, "");
+  if (/\b(high|mid|low|upper|lower)[- ]?\$?\d0s\b/.test(t)) out.push(t.match(/\b(high|mid|low|upper|lower)[- ]?\$?\d0s\b/)![0]);
+  for (const m of t.matchAll(/\$\s*(\d+(?:\.\d+)?)\s*(k)?\b|\b(\d+(?:\.\d+)?)\s*k\b/g)) {
+    const x = val(m[1] ?? m[3], m[2] ?? (m[3] ? "k" : undefined));
+    if (x >= 10000 && !said.has(x)) out.push(m[0]);
+  }
+  return out;
+}
 
 const OVER_PERCENT_FIX = `{{WHY}}. Zack only wants leads where the seller's asking price is at or under 75% of the Zillow Zestimate, so this one does NOT qualify: don't say you'll run numbers and don't hand it off. If you haven't already asked in this thread whether the seller has any flexibility on price, ask that now in one short, relaxed line (don't name a number) and set deal = "unknown". If you already asked and they didn't come down enough, pass with one short friendly line like "Got it, that's a bit more than I can do on this one. If the seller gets flexible, let me know." with deal = "not_qualified" and follow_up_days = 14.`;
 

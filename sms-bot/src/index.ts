@@ -393,6 +393,9 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
       decision.note = `${zest === "none" ? "No Zestimate on Zillow, Zack only takes houses with one" : "Zillow lookup failed, not sent yet"}. ${decision.note || ""}`;
       if (PROMISED_NUMBERS.test(decision.reply || "")) decision.reply = zest === "none" ? "Got it, thanks for sending it over. I'll pass on this one." : "";
     }
+    // Zack 2026-11-30: offers stalled on "no repairs"/"no comps". Fill sqft, close comps and a repair level
+    // ourselves before the card goes out, so the calculator can run and the offer can auto-send.
+    if (decision.deal === "qualified") await fillDealInputs(decision.lead, contactId, env).catch((e) => console.error("fillDealInputs", e));
     const over = decision.deal === "qualified" ? overPercent(decision.lead, env) : "";
     if (over) {
       console.log("asking over the qualify % of Zestimate, passing", contactId, over);
@@ -557,6 +560,49 @@ async function ensureZestimate(decision: Decision, contactId: string, env: Env):
   }
   console.log("Zillow still has no Zestimate", contactId, lead.address, lead.zestimate, { errors, tries });
   return errors === tries ? "error" : "none";
+}
+
+/** Zack 2026-11-30: "figure out repairs from what the agent gave you, and pull comps within 0.5 mi".
+ *  Fills what the calculator needs when the bot left it blank: sqft (and beds/baths/year) from Zillow,
+ *  ARV from Zillow's nearby sales within 0.5 mi that match the size (sqft within 25%), and a repair level read
+ *  from the agent's condition notes (medium when it's unclear, the conservative middle). */
+async function fillDealInputs(lead: Lead, contactId: string, env: Env): Promise<void> {
+  if (!lead?.address) return;
+  const blank = (k: keyof Lead) => !(lead[k] || "").trim() || /^unknown/i.test(lead[k] || "");
+  const closeComps = /(^|[^\d.])0?\.[0-5]\d*\s*mi\b|same street|next door|same block/i.test(lead.arv_comps || "");
+  if (blank("sqft") || blank("arv_value") || !closeComps) {
+    let it: any = null;
+    for (const a of addressVariants(lead.address)) { it = await zillowFetch(a, env).catch(() => null); if (it) break; }
+    if (it) {
+      if (blank("sqft") && it.livingArea) lead.sqft = String(it.livingArea);
+      if (blank("year_built") && it.yearBuilt) lead.year_built = String(it.yearBuilt);
+      if (blank("beds_baths_sqft") && it.bedrooms) lead.beds_baths_sqft = `${it.bedrooms}/${it.bathrooms ?? "?"}/${it.livingArea ?? "?"}`;
+      const sqft = Number(String(lead.sqft || "").replace(/[^\d.]/g, "")) || it.livingArea;
+      const city = String(it.address?.city ?? it.city ?? "").toLowerCase();
+      const r = (x: number) => (x * Math.PI) / 180;
+      const miles = (n: any) => it.latitude == null || n.latitude == null ? 99 : 2 * 3958.8 * Math.asin(Math.sqrt(
+        Math.sin(r(n.latitude - it.latitude) / 2) ** 2 + Math.cos(r(it.latitude)) * Math.cos(r(n.latitude)) * Math.sin(r(n.longitude - it.longitude) / 2) ** 2));
+      const comps = (it.nearbyProperties ?? [])
+        .filter((n: any) => /sold/i.test(n.homeStatus ?? "") && n.price > 10000 && n.livingArea)
+        .filter((n: any) => !city || !n.address?.city || String(n.address.city).toLowerCase() === city)
+        .filter((n: any) => !sqft || Math.abs(n.livingArea - sqft) / sqft <= 0.25)
+        .map((n: any) => ({ n, d: miles(n) })).filter((x: any) => x.d <= 0.5)
+        .sort((a: any, b: any) => a.d - b.d).slice(0, 4);
+      if (comps.length && sqft && !closeComps) {
+        const psf = comps.reduce((t: number, x: any) => t + x.n.price / x.n.livingArea, 0) / comps.length;
+        lead.arv_value = usd(Math.round(psf * sqft / 500) * 500);
+        lead.arv_comps = comps.map(({ n, d }: any) => `${n.address?.street ?? "nearby"}, sold ${usd(n.price)}, ${n.livingArea} sqft, $${Math.round(n.price / n.livingArea)}/sqft, ${d.toFixed(1)} mi`).join("; ");
+        console.log("filled comps from Zillow", contactId, lead.address, lead.arv_value, comps.length);
+      }
+    }
+  }
+  if (!REPAIR_PSF[(lead.repair_level || "").toLowerCase().replace(/[\s-]+/g, "_")]) {
+    const c = `${lead.condition || ""} ${lead.summary || ""}`.toLowerCase();
+    lead.repair_level = /gut|teardown|tear down|fire|condemn|collapse|foundation|structural|uninhabitable|no (roof|plumbing|electric)/.test(c) ? "heavy"
+      : /good shape|great shape|nice shape|move[- ]in|updated|renovated|turnkey|turn key|new (roof|hvac|furnace)/.test(c) && !/needs|dated|damage|repair/.test(c) ? "light"
+      : "medium";
+    console.log("repair level from condition notes", contactId, lead.repair_level);
+  }
 }
 
 /** First dollar amount in a string like "$475,000", "475k", "unknown on Zillow, Redfin Estimate $240k". */

@@ -620,7 +620,7 @@ function autoOffer(lead: Lead, env: Env): { price: number; why: string } {
   const arv = Math.max(comps, zest || 0), repairs = Math.round(psf * sqft / 500) * 500;
   const pct = Number(env.ARV_PERCENT || "70"), fee = Number(env.ASSIGNMENT_FEE || "10000");
   const buyer = arv * pct / 100 - repairs, max = Math.min((buyer - fee) / (1 + EMD_PERCENT / 100), buyer - fee - EMD_MIN);
-  const open = Math.floor(max * 0.9 / 500) * 500;
+  const open = Math.floor(max / 500) * 500 /* Zack 2026-11-29: pitch the max offer first */;
   if (open < 10000) return { price: 0, why: "numbers come out too low (no room in the deal)" };
   const asking = /^\s*unknown/i.test(lead?.asking_price || "") ? null : dollars(lead?.asking_price);
   return { price: asking && asking < open ? asking : open, why: "" };
@@ -656,7 +656,7 @@ function dealReport(lead: Lead, env: Env): string {
     return `🧮 *Rough numbers* (not enough to run the calculator)\nARV: ${v("arv_range")}\nRepairs: ${v("repairs")}\nMax offer: ${v("max_offer")}\n\n🤝 *Make the offer*\nOpen at: ${v("opening_offer")}\nWhat to say: ${script(/^\$/.test(v("opening_offer")) ? v("opening_offer") : "[your number]")}`;
   }
   const pct = Number(env.ARV_PERCENT || "70"), fee = Number(env.ASSIGNMENT_FEE || "10000");
-  const buyer = arv * pct / 100 - repairs, max = Math.min((buyer - fee) / (1 + EMD_PERCENT / 100), buyer - fee - EMD_MIN), open = Math.floor(max * 0.9 / 500) * 500;
+  const buyer = arv * pct / 100 - repairs, max = Math.min((buyer - fee) / (1 + EMD_PERCENT / 100), buyer - fee - EMD_MIN), open = Math.floor(max / 500) * 500 /* Zack 2026-11-29: pitch the max offer first */;
   const arvHow = comps && comps >= (zest || 0) ? `from sold comps${sqft && comps ? `, ~$${Math.round(comps / sqft)}/sqft` : ""}` : "Zestimate (comps came in lower)";
   const repHow = psf && sqft ? `${level.replace("_", " ")}, $${psf}/sqft × ${sqft.toLocaleString("en-US")} sqft` : "bot's estimate";
   let verdict = "";

@@ -8,6 +8,7 @@ import { SYSTEM_PROMPT } from "./prompt";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
+  AUTO_OFFERS?: string; // "on": send the opening offer by itself ~1 hour after a qualified card (Zack 2026-11-29)
   OFF_DAYS?: string; // comma/space separated Central dates (YYYY-MM-DD) with no outbound check-ins or follow-ups
   SLACK_WEBHOOK_URL?: string; // optional: qualified leads are posted to this Slack channel
   APIFY_TOKEN?: string; // Zillow lookups through Apify (exact Zestimate + Zillow link)
@@ -596,8 +597,38 @@ function qualifiedLeadCard(lead: Lead, contact: Record<string, any>, contactId: 
     `👤 *Agent:* ${agent || "unknown"}`,
     `${qualified ? "✅ *Why it qualifies:*" : "📝 *What's going on:*"} ${v("summary")}`,
     `<${link}|Open in GHL>`,
-    ...(qualified ? ["💬 Reply *yes* in this thread to send the opening offer, or reply a number (like 150k) to offer that instead."] : []),
+    ...(qualified ? [autoOfferLine(lead, env) || "💬 Reply *yes* in this thread to send the opening offer, or reply a number (like 150k) to offer that instead."] : []),
   ].join("\n\n");
+}
+
+/** Zack 2026-11-29: send offers without him. Only when the calculator has real inputs: repairs from the
+ *  agent's description or photos, ARV from close comps (within 0.5 mi), and the offer comes out above $0.
+ *  The offer is the card's opening offer (or the asking price if that's lower). Returns the card line, or "". */
+const AUTO_OFFER_DELAY_MIN = 60; // Zack: wait about an hour so it doesn't look rushed
+function autoOffer(lead: Lead, env: Env): { price: number; why: string } {
+  if ((env.AUTO_OFFERS || "") !== "on") return { price: 0, why: "auto offers off" };
+  const num = (s?: string) => { const n = parseFloat((s || "").replace(/[$,\s]/g, "").replace(/k$/i, "000")); return isFinite(n) && n > 0 ? n : null; };
+  const zest = dollars(lead?.zestimate), comps = dollars(lead?.arv_value) ?? dollars(lead?.arv_range);
+  const sqft = num(lead?.sqft) ?? num((lead?.beds_baths_sqft || "").match(/([\d,]{3,6})\s*(sq|sf)/i)?.[1]);
+  const psf = REPAIR_PSF[(lead?.repair_level || "").toLowerCase().replace(/[\s-]+/g, "_")];
+  if (!psf || !sqft) return { price: 0, why: "no repair level from the agent's description or photos" };
+  if (!comps) return { price: 0, why: "no comps" };
+  const c = lead?.arv_comps || "";
+  const dists = [...c.matchAll(/(\d*\.?\d+)\s*mi\b/gi)].map((m) => parseFloat(m[1]));
+  const close = dists.some((d) => d <= 0.5) || /same street|next door|same block|same subdivision/i.test(c);
+  if (!close || /weak|not a good|no (other |good )?comps|much (larger|smaller)|different city/i.test(c)) return { price: 0, why: "no close comps within 0.5 mi" };
+  const arv = Math.max(comps, zest || 0), repairs = Math.round(psf * sqft / 500) * 500;
+  const pct = Number(env.ARV_PERCENT || "70"), fee = Number(env.ASSIGNMENT_FEE || "10000");
+  const buyer = arv * pct / 100 - repairs, max = Math.min((buyer - fee) / (1 + EMD_PERCENT / 100), buyer - fee - EMD_MIN);
+  const open = Math.floor(max * 0.9 / 500) * 500;
+  if (open < 10000) return { price: 0, why: "numbers come out too low (no room in the deal)" };
+  const asking = /^\s*unknown/i.test(lead?.asking_price || "") ? null : dollars(lead?.asking_price);
+  return { price: asking && asking < open ? asking : open, why: "" };
+}
+function autoOfferLine(lead: Lead, env: Env): string {
+  const a = autoOffer(lead, env);
+  if (!a.price) return (env.AUTO_OFFERS || "") === "on" ? `🙋 *Not auto-sending:* ${a.why}. Reply *yes* or a number in this thread to send an offer.` : "";
+  return `🤖 *Auto-offer:* *${usd(a.price)}* goes to the agent in about an hour. Reply *no* in this thread to stop it, or reply a number to send that instead.`;
 }
 
 const REPAIR_PSF: Record<string, number> = { light: 15, medium: 30, heavy: 45, full_gut: 65 }; // same levels as the deal calculator
@@ -1033,6 +1064,31 @@ async function pollSlackOffers(env: Env, hours = 3): Promise<Record<string, unkn
     cards.push(...(h.messages ?? []));
     cursor = h.response_metadata?.next_cursor || "";
     if (!h.has_more || !cursor) break;
+  }
+  if ((env.AUTO_OFFERS || "") === "on") {
+    seen.auto = [];
+    const now = Date.now() / 1000;
+    for (const card of cards.filter((m) => /🤖 \*Auto-offer:\* \*(\$[\d,]+)\*/.test(m.text || "") && Number(m.ts) < now - AUTO_OFFER_DELAY_MIN * 60 && Number(m.ts) > now - 2 * 86400)) {
+      try {
+        if ((card.reactions ?? []).some((x: any) => DONE_MARKS.includes(x.name) && (x.users ?? []).includes(me))) continue; // already sent or stopped
+        if (card.reply_count) {
+          // Any reply from Zack takes over: a number/yes goes through the normal path, "no" stops it.
+          const rs: any[] = (await slackGet(env, "conversations.replies", { channel: OFFER_CHANNEL, ts: card.ts, limit: "100" })).messages ?? [];
+          if (rs.some((r) => r.ts !== card.ts && !r.bot_id && (!env.SLACK_ZACK_USER || r.user === env.SLACK_ZACK_USER))) {
+            await slack(env, "reactions.add", { channel: OFFER_CHANNEL, timestamp: card.ts, name: "memo" });
+            continue;
+          }
+        }
+        const price = dollars(card.text.match(/🤖 \*Auto-offer:\* \*(\$[\d,]+)\*/)?.[1]) ?? 0;
+        if (!price) continue;
+        (seen.auto as string[]).push(card.ts);
+        await offerFromSlack(OFFER_CHANNEL, card.ts, card.ts, price, env, {});
+      } catch (e) {
+        console.error("auto offer failed", card.ts, e);
+        await slack(env, "reactions.add", { channel: OFFER_CHANNEL, timestamp: card.ts, name: "warning" });
+        await slack(env, "chat.postMessage", { channel: OFFER_CHANNEL, thread_ts: card.ts, text: `⚠️ Auto-offer not sent: ${String(e).slice(0, 300)}` });
+      }
+    }
   }
   seen.cards = cards.length; seen.active = cards.filter((m) => Number(m.latest_reply || 0) > since).length; seen.sent = [];
   for (const card of cards.filter((m) => Number(m.latest_reply || 0) > since)) {

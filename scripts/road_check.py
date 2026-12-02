@@ -33,13 +33,13 @@ out = []
 for addr in sys.argv[1].split("|"):
     addr = addr.strip()
     try:
-        g = geocode(addr)
+        g = (float(addr.split(",")[0]), float(addr.split(",")[1]), "coords") if addr.replace(",", "").replace(".", "").replace("-", "").replace(" ", "").isdigit() else geocode(addr)
     except Exception as e:
         out.append({"address": addr, "error": f"geocode {e}"}); continue
     if not g:
         out.append({"address": addr, "error": "no geocode"}); continue
     lat, lon, matched = g
-    q = f'[out:json][timeout:25];way(around:80,{lat},{lon})["highway"]["highway"!~"footway|service|path|cycleway|steps|track"];out tags geom;'
+    q = f'[out:json][timeout:25];way(around:120,{lat},{lon})["highway"]["highway"!~"footway|service|path|cycleway|steps|track"];out tags geom;'
     data = None
     for mirror in ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"] * 2:
         try:

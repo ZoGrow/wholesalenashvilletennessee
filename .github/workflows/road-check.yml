@@ -1,0 +1,28 @@
+name: Busy road check (test)
+
+on:
+  workflow_dispatch:
+    inputs:
+      addresses:
+        description: "Addresses separated by |"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look up roads near each house
+        env:
+          ADDRS: ${{ inputs.addresses }}
+        run: python scripts/road_check.py "$ADDRS"
+      - name: Save the result to the repo
+        run: |
+          git config user.name "lead-pipeline"
+          git config user.email "lead-pipeline@users.noreply.github.com"
+          git add stats/road_check.json
+          git commit -m "Road check" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main

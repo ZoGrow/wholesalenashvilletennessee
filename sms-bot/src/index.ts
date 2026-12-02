@@ -393,6 +393,19 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
       decision.note = `${zest === "none" ? "No Zestimate on Zillow, Zack only takes houses with one" : "Zillow lookup failed, not sent yet"}. ${decision.note || ""}`;
       if (PROMISED_NUMBERS.test(decision.reply || "")) decision.reply = zest === "none" ? "Got it, thanks for sending it over. I'll pass on this one." : "";
     }
+    // Zack 2026-12-02: houses that sit on a busy road (a corner on a highway or main road instead of inside
+    // a neighborhood) are leads he doesn't want. Check the map (OpenStreetMap road classes) before any card.
+    if (decision.deal === "qualified") {
+      const road = await busyRoad(decision.lead?.address || "", env).catch((e) => { console.error("busyRoad", e); return null; });
+      if (road) {
+        console.log("house sits on a busy road, passing", contactId, decision.lead?.address, road);
+        decision.deal = "not_qualified";
+        decision.handoff = false;
+        decision.note = `On a busy road (${road}), Zack passes on those. ${decision.note || ""}`;
+        if (PROMISED_NUMBERS.test(decision.reply || "") || /\b(numbers|offer)\b/i.test(decision.reply || ""))
+          decision.reply = "Thanks for sending it over. I'm going to pass on this one since it sits right on a busier road, but if you come across anything off-market tucked inside a neighborhood, I'd love to see it.";
+      }
+    }
     // Zack 2026-11-30: offers stalled on "no repairs"/"no comps". Fill sqft, close comps and a repair level
     // ourselves before the card goes out, so the calculator can run and the offer can auto-send.
     if (decision.deal === "qualified") await fillDealInputs(decision.lead, contactId, env).catch((e) => console.error("fillDealInputs", e));
@@ -587,6 +600,40 @@ async function ensureZestimate(decision: Decision, contactId: string, env: Env):
   }
   console.log("Zillow still has no Zestimate", contactId, lead.address, lead.zestimate, { errors, tries });
   return errors === tries ? "error" : "none";
+}
+
+/** Zack 2026-12-02: "look at the map and see if it's on the corner of a busier road and not in a neighborhood".
+ *  Finds the house's map point (Zillow, else the US Census geocoder) and asks OpenStreetMap (Overpass) for main roads right at
+ *  the house: motorway/trunk/primary/secondary within BUSY_ROAD_METERS of the point. Returns the road's name
+ *  when it's on one, "" when it's not, and throws when a lookup fails (the caller then lets the lead through). */
+const BUSY_ROAD_METERS = 45;
+async function busyRoad(address: string, env: Env): Promise<string> {
+  if (!address) return "";
+  const UA = { "User-Agent": "wholesale-lead-bot/1.0" };
+  // Zillow's point sits on the house; the Census geocoder only interpolates along the street (it put
+  // 1117 Standish St, Floresville 100+ m from the corner), so it's only the fallback.
+  let lat: number | null = null, lon: number | null = null;
+  for (const a of addressVariants(address)) {
+    const it = await zillowFetch(a, env).catch(() => null);
+    if (it?.latitude != null && it?.longitude != null) { lat = Number(it.latitude); lon = Number(it.longitude); break; }
+  }
+  if (lat == null || lon == null) {
+    const g: any = await (await fetch(`https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?${new URLSearchParams({ address, benchmark: "Public_AR_Current", format: "json" })}`, { headers: UA })).json();
+    const m = g?.result?.addressMatches?.[0];
+    if (!m) throw new Error("no geocode");
+    lat = m.coordinates.y; lon = m.coordinates.x;
+  }
+  const q = `[out:json][timeout:20];way(around:${BUSY_ROAD_METERS},${lat},${lon})["highway"~"^(motorway|trunk|primary|secondary)$"];out tags;`;
+  let data: any = null;
+  for (const url of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(25000) });
+      if (r.ok) { data = await r.json(); break; }
+    } catch { /* next mirror */ }
+  }
+  if (!data) throw new Error("overpass failed");
+  const w = (data.elements ?? [])[0];
+  return w ? [w.tags?.name, w.tags?.ref].filter(Boolean).join(" / ") || "a main road" : "";
 }
 
 /** Zack 2026-11-30: "figure out repairs from what the agent gave you, and pull comps within 0.5 mi".

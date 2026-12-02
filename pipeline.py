@@ -95,7 +95,7 @@ def http_json(method, url, headers=None, body=None, timeout=120, retries=4):
                 time.sleep(2 ** (attempt + 1))
                 continue
             raise RuntimeError(f"{method} {url.split('?')[0]} -> HTTP {e.code}: {detail}") from None
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError, ConnectionError):  # read timeouts too (2026-12-02 crash)
             if attempt < retries:
                 time.sleep(2 ** (attempt + 1))
                 continue

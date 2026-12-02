@@ -1144,7 +1144,8 @@ async function pollSlackOffers(env: Env, hours = 3): Promise<Record<string, unkn
   if ((env.AUTO_OFFERS || "") === "on") {
     seen.auto = [];
     const now = Date.now() / 1000;
-    const AUTO_RE = /🤖 \*Auto-offer:\* \*(\$[\d,]+)\*/, HELD_RE = /\*Not auto-sending:\* no (close )?comps/;
+    // Slack hands back 🤖 as ":robot_face:", so match the words only (2026-12-02: two Lawton offers sat unsent).
+    const AUTO_RE = /\*Auto-offer:\* \*(\$[\d,]+)\*/, HELD_RE = /\*Not auto-sending:\* no (close )?comps/;
     for (const card of cards.filter((m) => (AUTO_RE.test(m.text || "") || HELD_RE.test(m.text || "")) && Number(m.ts) < now - AUTO_OFFER_DELAY_MIN * 60 && Number(m.ts) > now - 2 * 86400)) {
       try {
         if ((card.reactions ?? []).some((x: any) => DONE_MARKS.includes(x.name) && (x.users ?? []).includes(me))) continue; // already sent or stopped

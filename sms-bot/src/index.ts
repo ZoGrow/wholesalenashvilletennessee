@@ -685,12 +685,15 @@ function autoOffer(lead: Lead, env: Env): { price: number; why: string } {
   const sqft = num(lead?.sqft) ?? num((lead?.beds_baths_sqft || "").match(/([\d,]{3,6})\s*(sq|sf)/i)?.[1]);
   const psf = REPAIR_PSF[(lead?.repair_level || "").toLowerCase().replace(/[\s-]+/g, "_")];
   if (!psf || !sqft) return { price: 0, why: "no repair level from the agent's description or photos" };
-  if (!comps) return { price: 0, why: "no comps" };
+  // Zack 2026-12-01: auto offers weren't going out because small towns have no Zillow sales within 0.5 mi.
+  // Comps only ever raise the ARV above the Zestimate, so with no close comps we use the Zestimate alone
+  // (the conservative number) instead of holding the offer.
   const c = lead?.arv_comps || "";
   const dists = [...c.matchAll(/(\d*\.?\d+)\s*mi\b/gi)].map((m) => parseFloat(m[1]));
-  const close = dists.some((d) => d <= 0.5) || /same street|next door|same block|same subdivision/i.test(c);
-  if (!close || /weak|not a good|no (other |good )?comps|much (larger|smaller)|different city/i.test(c)) return { price: 0, why: "no close comps within 0.5 mi" };
-  const arv = Math.max(comps, zest || 0), repairs = Math.round(psf * sqft / 500) * 500;
+  const close = !!comps && (dists.some((d) => d <= 0.5) || /same street|next door|same block|same subdivision/i.test(c))
+    && !/weak|not a good|no (other |good )?comps|much (larger|smaller)|different city/i.test(c);
+  if (!close && !zest) return { price: 0, why: "no Zestimate and no close comps" };
+  const arv = close ? Math.max(comps!, zest || 0) : zest!, repairs = Math.round(psf * sqft / 500) * 500;
   const pct = Number(env.ARV_PERCENT || "70"), fee = Number(env.ASSIGNMENT_FEE || "10000");
   const buyer = arv * pct / 100 - repairs, max = Math.min((buyer - fee) / (1 + EMD_PERCENT / 100), buyer - fee - EMD_MIN);
   const open = Math.floor(max / 500) * 500 /* Zack 2026-11-29: pitch the max offer first */;
@@ -1141,7 +1144,8 @@ async function pollSlackOffers(env: Env, hours = 3): Promise<Record<string, unkn
   if ((env.AUTO_OFFERS || "") === "on") {
     seen.auto = [];
     const now = Date.now() / 1000;
-    for (const card of cards.filter((m) => /🤖 \*Auto-offer:\* \*(\$[\d,]+)\*/.test(m.text || "") && Number(m.ts) < now - AUTO_OFFER_DELAY_MIN * 60 && Number(m.ts) > now - 2 * 86400)) {
+    const AUTO_RE = /🤖 \*Auto-offer:\* \*(\$[\d,]+)\*/, HELD_RE = /\*Not auto-sending:\* no (close )?comps/;
+    for (const card of cards.filter((m) => (AUTO_RE.test(m.text || "") || HELD_RE.test(m.text || "")) && Number(m.ts) < now - AUTO_OFFER_DELAY_MIN * 60 && Number(m.ts) > now - 2 * 86400)) {
       try {
         if ((card.reactions ?? []).some((x: any) => DONE_MARKS.includes(x.name) && (x.users ?? []).includes(me))) continue; // already sent or stopped
         if (card.reply_count) {
@@ -1152,8 +1156,8 @@ async function pollSlackOffers(env: Env, hours = 3): Promise<Record<string, unkn
             continue;
           }
         }
-        const price = dollars(card.text.match(/🤖 \*Auto-offer:\* \*(\$[\d,]+)\*/)?.[1]) ?? 0;
-        if (!price) continue;
+        const price = dollars(card.text.match(AUTO_RE)?.[1] ?? card.text.match(/Open at: \*(\$[\d,]+)\*/)?.[1]) ?? 0;
+        if (!price || price < 10000) continue; // no room in the deal: never send
         (seen.auto as string[]).push(card.ts);
         await offerFromSlack(OFFER_CHANNEL, card.ts, card.ts, price, env, {});
       } catch (e) {

@@ -32,12 +32,22 @@ def dist_m(lat, lon, geom):
 out = []
 for addr in sys.argv[1].split("|"):
     addr = addr.strip()
-    g = geocode(addr)
+    try:
+        g = geocode(addr)
+    except Exception as e:
+        out.append({"address": addr, "error": f"geocode {e}"}); continue
     if not g:
         out.append({"address": addr, "error": "no geocode"}); continue
     lat, lon, matched = g
     q = f'[out:json][timeout:25];way(around:80,{lat},{lon})["highway"]["highway"!~"footway|service|path|cycleway|steps|track"];out tags geom;'
-    data = get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode())
+    data = None
+    for mirror in ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"] * 2:
+        try:
+            data = get(mirror, urllib.parse.urlencode({"data": q}).encode()); break
+        except Exception as e:
+            print("overpass", mirror, e); time.sleep(3)
+    if data is None:
+        out.append({"address": addr, "error": "overpass failed"}); continue
     roads = sorted(({"name": w["tags"].get("name") or w["tags"].get("ref"), "ref": w["tags"].get("ref"), "class": w["tags"]["highway"],
                      "lanes": w["tags"].get("lanes"), "maxspeed": w["tags"].get("maxspeed"), "m": dist_m(lat, lon, w["geometry"])}
                     for w in data.get("elements", [])), key=lambda r: r["m"])

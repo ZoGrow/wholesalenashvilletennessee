@@ -395,8 +395,25 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
     }
     // Zack 2026-12-02: houses that sit on a busy road (a corner on a highway or main road instead of inside
     // a neighborhood) are leads he doesn't want. Check the map (OpenStreetMap road classes) before any card.
+    // One Zillow read for both checks below (year built, and the house's map point for the road check).
+    let zhouse: any = null;
+    if (decision.deal === "qualified" && decision.lead?.address)
+      for (const a of addressVariants(decision.lead.address)) { zhouse = await zillowFetch(a, env).catch(() => null); if (zhouse) break; }
+    // Zack 2026-12-03: "DQ any properties before 1950, they are too old to do a deal on". Zillow's year
+    // built wins over what the agent or the bot wrote.
     if (decision.deal === "qualified") {
-      const road = await busyRoad(decision.lead?.address || "", env).catch((e) => { console.error("busyRoad", e); return null; });
+      const year = Number(zhouse?.yearBuilt) || Number(String(decision.lead?.year_built || "").match(/\b(1[6-9]\d\d|20\d\d)\b/)?.[1]) || 0;
+      if (year && year < 1950) {
+        console.log("built before 1950, passing", contactId, decision.lead?.address, year);
+        decision.deal = "not_qualified";
+        decision.handoff = false;
+        decision.note = `Built in ${year}, Zack passes on houses built before 1950. ${decision.note || ""}`;
+        if (PROMISED_NUMBERS.test(decision.reply || "") || /\b(numbers|offer)\b/i.test(decision.reply || ""))
+          decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's an older build, but if you have anything off-market built after 1950, I'd love to see it.";
+      }
+    }
+    if (decision.deal === "qualified") {
+      const road = await busyRoad(decision.lead?.address || "", env, zhouse).catch((e) => { console.error("busyRoad", e); return null; });
       if (road) {
         console.log("house sits on a busy road, passing", contactId, decision.lead?.address, road);
         decision.deal = "not_qualified";
@@ -607,13 +624,13 @@ async function ensureZestimate(decision: Decision, contactId: string, env: Env):
  *  the house: motorway/trunk/primary/secondary within BUSY_ROAD_METERS of the point. Returns the road's name
  *  when it's on one, "" when it's not, and throws when a lookup fails (the caller then lets the lead through). */
 const BUSY_ROAD_METERS = 45;
-async function busyRoad(address: string, env: Env): Promise<string> {
+async function busyRoad(address: string, env: Env, zhouse?: any): Promise<string> {
   if (!address) return "";
   const UA = { "User-Agent": "wholesale-lead-bot/1.0" };
   // Zillow's point sits on the house; the Census geocoder only interpolates along the street (it put
   // 1117 Standish St, Floresville 100+ m from the corner), so it's only the fallback.
-  let lat: number | null = null, lon: number | null = null;
-  for (const a of addressVariants(address)) {
+  let lat: number | null = zhouse?.latitude != null ? Number(zhouse.latitude) : null, lon: number | null = zhouse?.longitude != null ? Number(zhouse.longitude) : null;
+  if (lat == null) for (const a of addressVariants(address)) {
     const it = await zillowFetch(a, env).catch(() => null);
     if (it?.latitude != null && it?.longitude != null) { lat = Number(it.latitude); lon = Number(it.longitude); break; }
   }

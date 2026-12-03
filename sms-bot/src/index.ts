@@ -640,7 +640,9 @@ async function busyRoad(address: string, env: Env, zhouse?: any): Promise<string
     if (!m) throw new Error("no geocode");
     lat = m.coordinates.y; lon = m.coordinates.x;
   }
-  const q = `[out:json][timeout:20];way(around:${BUSY_ROAD_METERS},${lat},${lon})["highway"~"^(motorway|trunk|primary|secondary)$"];out tags;`;
+  // Zack 2026-12-03 (5297 Doc Bailey Rd, Cross Lanes WV, set back 53 m on a county road mapped "tertiary"):
+  // a tertiary road counts too when it's the road the house sits on (the nearest road, within 70 m).
+  const q = `[out:json][timeout:20];way(around:70,${lat},${lon})["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street)$"];out tags geom;`;
   let data: any = null;
   for (const url of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
     try {
@@ -649,8 +651,21 @@ async function busyRoad(address: string, env: Env, zhouse?: any): Promise<string
     } catch { /* next mirror */ }
   }
   if (!data) throw new Error("overpass failed");
-  const w = (data.elements ?? [])[0];
-  return w ? [w.tags?.name, w.tags?.ref].filter(Boolean).join(" / ") || "a main road" : "";
+  const kx = 111320 * Math.cos((lat! * Math.PI) / 180), ky = 110540;
+  const dist = (geom: any[]) => {
+    let best = 1e9;
+    const pts = (geom ?? []).map((g: any) => [(g.lon - lon!) * kx, (g.lat - lat!) * ky]);
+    for (let i = 1; i < pts.length; i++) {
+      const [x1, y1] = pts[i - 1], [x2, y2] = pts[i], dx = x2 - x1, dy = y2 - y1;
+      const t = Math.max(0, Math.min(1, -(x1 * dx + y1 * dy) / (dx * dx + dy * dy || 1)));
+      best = Math.min(best, Math.hypot(x1 + t * dx, y1 + t * dy));
+    }
+    return best;
+  };
+  const roads = (data.elements ?? []).map((w: any) => ({ w, m: dist(w.geometry), cls: String(w.tags?.highway || "") })).sort((a: any, b: any) => a.m - b.m);
+  const hit = roads.find((r: any) => /^(motorway|trunk|primary|secondary)$/.test(r.cls) && r.m <= BUSY_ROAD_METERS)
+    ?? (roads[0]?.cls === "tertiary" ? roads[0] : undefined);
+  return hit ? [hit.w.tags?.name, hit.w.tags?.ref].filter(Boolean).join(" / ") || "a main road" : "";
 }
 
 /** Zack 2026-11-30: "figure out repairs from what the agent gave you, and pull comps within 0.5 mi".

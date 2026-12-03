@@ -1,27 +1,27 @@
 {
  "mode": "send",
- "tagged": 32144,
+ "tagged": 33108,
  "eligible": 0,
  "skipped": {
-  "tag agent-replied": 4533,
-  "tag opted-out": 913,
-  "dnd": 1019,
-  "bad number (Error 21211 - Invali)": 1,
-  "bad number (Error 30003 - Number)": 7,
-  "bad number (ErrorCode: 30024)": 1,
+  "tag agent-replied": 4706,
+  "dnd": 1046,
+  "tag opted-out": 956,
+  "bad number (Error 30003 - Number)": 6,
   "bad number (Error 30008 - Messag)": 3,
+  "bad number (Error 21211 - Invali)": 1,
+  "they replied": 1184,
   "tag dnd-skipped": 27,
-  "no messages": 11,
-  "read error 400": 2,
-  "they replied": 1140,
+  "read error 400": 6,
+  "no messages": 12,
   "tag not-qualified": 2,
-  "tag hot-lead": 4
+  "tag hot-lead": 4,
+  "bad number (Error 21610 - DND En)": 1
  },
  "errors": {
-  "Error 30003 - Number unreachable or out of service.": 7,
+  "Error 30003 - Number unreachable or out of service.": 6,
   "Error 30008 - Message failed due to unknown error. Retry or check Twilio logs.": 3,
   "Error 21211 - Invalid \"To\" number format. Please check and try again.": 1,
-  "ErrorCode: 30024": 1
+  "Error 21610 - DND Enabled or user has unsubscribed by replying STOP": 1
  },
  "sent": 0,
  "delivered": 0,

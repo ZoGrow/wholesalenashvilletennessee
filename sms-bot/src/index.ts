@@ -10,6 +10,7 @@ export interface Env {
   ANTHROPIC_API_KEY: string;
   AUTO_OFFERS?: string; // "on": send the opening offer by itself ~1 hour after a qualified card (Zack 2026-11-29)
   OFF_DAYS?: string; // comma/space separated Central dates (YYYY-MM-DD) with no outbound check-ins or follow-ups
+  SLACK_BOT_NAME?: string;
   SLACK_WEBHOOK_URL?: string; // optional: qualified leads are posted to this Slack channel
   APIFY_TOKEN?: string; // Zillow lookups through Apify (exact Zestimate + Zillow link)
   GHL_TOKEN: string;
@@ -1310,12 +1311,16 @@ async function slackGet(env: Env, method: string, params: Record<string, string>
 }
 
 async function slack(env: Env, method: string, body: Record<string, unknown>): Promise<any> {
-  const res = await fetch(`https://slack.com/api/${method}`, {
+  // Zack 2026-12-04: the bot is called Iris. Slack's App Home rename didn't stick, so post under that name
+  // (needs the chat:write.customize scope; without it, fall back to a plain post).
+  const named = method === "chat.postMessage" && !body.username ? { ...body, username: env.SLACK_BOT_NAME || "Iris" } : body;
+  const call = async (b: Record<string, unknown>) => (await (await fetch(`https://slack.com/api/${method}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.SLACK_BOT_TOKEN}`, "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify(body),
-  });
-  const out: any = await res.json();
+    body: JSON.stringify(b),
+  })).json()) as any;
+  let out: any = await call(named);
+  if (!out.ok && named !== body && /missing_scope|not_allowed|invalid_arguments/.test(out.error || "")) out = await call(body);
   if (!out.ok) console.error("slack", method, out.error);
   return out;
 }

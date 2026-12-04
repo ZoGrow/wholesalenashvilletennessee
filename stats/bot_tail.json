@@ -1,150 +1,26 @@
 [
  {
-  "at": 1795546586694,
-  "outcome": "ok",
-  "trigger": "POST",
-  "logs": [
-   "opt-out from CyvDHrSu01CAfKeaaxiS",
-   "SMS DND refused, setting DND CyvDHrSu01CAfKeaaxiS Error: GHL PUT /contacts/CyvDHrSu01CAfKeaaxiS: 401 {\"statusCode\":401,\"message\":\"Not authorized to update permanent dnd setting for SMS\",\"succeded\":false,\"succeeded\":false,\"traceId\":\"b0d1e1ff-a438-402e-b14f-523d4066915f\"}"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546560757,
-  "outcome": "ok",
-  "trigger": "POST",
-  "logs": [],
-  "errors": []
- },
- {
-  "at": 1795546589840,
-  "outcome": "ok",
-  "trigger": "* * * * *",
-  "logs": [
-   "slack poll {\"cards\":282,\"active\":0,\"sent\":[]}"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546562845,
-  "outcome": "ok",
-  "trigger": "POST",
-  "logs": [],
-  "errors": []
- },
- {
-  "at": 1795546649677,
-  "outcome": "ok",
-  "trigger": "* * * * *",
-  "logs": [
-   "slack poll {\"cards\":282,\"active\":0,\"sent\":[]}"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546647081,
+  "at": 1796425406573,
   "outcome": "ok",
   "trigger": "*/3 * * * *",
-  "logs": [
-   "sweep: answering missed text from RnhPZqt3kqGN5GjW3Umi",
-   "no reply sent to RnhPZqt3kqGN5GjW3Umi deal unknown note "
-  ],
-  "errors": []
- },
- {
-  "at": 1795546677404,
-  "outcome": "ok",
-  "trigger": "POST",
   "logs": [],
   "errors": []
  },
  {
-  "at": 1795546710028,
+  "at": 1796425409446,
   "outcome": "ok",
   "trigger": "* * * * *",
   "logs": [
-   "slack poll {\"cards\":282,\"active\":0,\"sent\":[]}"
+   "slack poll {\"auto\":[],\"cards\":246,\"active\":1,\"sent\":[]}"
   ],
   "errors": []
  },
  {
-  "at": 1795546718554,
-  "outcome": "ok",
-  "trigger": "POST",
-  "logs": [],
-  "errors": []
- },
- {
-  "at": 1795546769834,
+  "at": 1796425469515,
   "outcome": "ok",
   "trigger": "* * * * *",
   "logs": [
-   "slack poll {\"cards\":283,\"active\":0,\"sent\":[]}"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546827046,
-  "outcome": "ok",
-  "trigger": "*/3 * * * *",
-  "logs": [
-   "sweep: answering missed text from CyvDHrSu01CAfKeaaxiS",
-   "skip: bot off for CyvDHrSu01CAfKeaaxiS",
-   "sweep: answering missed text from WXia1umg43oqjnfoAl5g",
-   "skip: bot off for WXia1umg43oqjnfoAl5g"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546830092,
-  "outcome": "ok",
-  "trigger": "* * * * *",
-  "logs": [
-   "slack poll {\"cards\":283,\"active\":0,\"sent\":[]}"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546875901,
-  "outcome": "ok",
-  "trigger": "POST",
-  "logs": [
-   "opt-out from hVIVoqCAp8kfOwYjIjBk",
-   "SMS DND refused, setting DND hVIVoqCAp8kfOwYjIjBk Error: GHL PUT /contacts/hVIVoqCAp8kfOwYjIjBk: 401 {\"statusCode\":401,\"message\":\"Not authorized to update permanent dnd setting for SMS\",\"succeded\":false,\"succeeded\":false,\"traceId\":\"dd8b5069-ac02-4384-9e2d-193708293cea\"}"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546890504,
-  "outcome": "ok",
-  "trigger": "* * * * *",
-  "logs": [
-   "slack poll {\"cards\":283,\"active\":0,\"sent\":[]}"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546874814,
-  "outcome": "ok",
-  "trigger": "POST",
-  "logs": [],
-  "errors": []
- },
- {
-  "at": 1795546904448,
-  "outcome": "ok",
-  "trigger": "POST",
-  "logs": [
-   "skip: bot off for gKNUwIz5YWPRGI3eCIKL"
-  ],
-  "errors": []
- },
- {
-  "at": 1795546949887,
-  "outcome": "ok",
-  "trigger": "* * * * *",
-  "logs": [
-   "slack poll {\"cards\":283,\"active\":0,\"sent\":[]}"
+   "slack poll {\"auto\":[],\"cards\":246,\"active\":1,\"sent\":[]}"
   ],
   "errors": []
  }

@@ -1,5 +1,6 @@
 """Weekly scorecard: texts sent (stats/history.csv) and lead counts by GHL tag, compared with last week's
 snapshot in stats/scorecard.csv. Posts to Slack when SLACK_WEBHOOK_URL is set."""
+import sys
 import csv, datetime, json, os, re, urllib.parse, urllib.request
 
 H = {"Authorization": f"Bearer {os.environ['GHL_TOKEN']}", "Version": "2021-07-28", "Accept": "application/json",
@@ -93,6 +94,7 @@ text = "\n\n".join([
 ])
 print(text)
 open("stats/scorecard_preview.txt" if PREVIEW else "stats/scorecard_latest.txt", "w").write(text)
-if os.environ.get("SLACK_WEBHOOK_URL") and not PREVIEW:
-    urllib.request.urlopen(urllib.request.Request(os.environ["SLACK_WEBHOOK_URL"], method="POST",
-        headers={"Content-Type": "application/json"}, data=json.dumps({"text": text}).encode()), timeout=30)
+if (os.environ.get("SLACK_BOT_TOKEN") or os.environ.get("SLACK_WEBHOOK_URL")) and not PREVIEW:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from slack_post import post as slack_post  # posts as Iris (Zack 2026-12-04)
+    slack_post(text)

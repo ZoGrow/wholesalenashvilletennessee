@@ -114,10 +114,23 @@ const OFFER_NUDGES_PER_RUN = 3;
  *  key or the account is broken, tell Zack in Slack, once an hour (only the sweep run in the first 3 minutes). */
 async function alertBroken(env: Env, err: string): Promise<void> {
   if (!/authentication_error|invalid x-api-key|credit balance|permission_error|billing/i.test(err)) return;
-  if (new Date().getUTCMinutes() >= 3 || !env.SLACK_WEBHOOK_URL) return;
+  if (new Date().getUTCMinutes() >= 3 || !(env.SLACK_BOT_TOKEN || env.SLACK_WEBHOOK_URL)) return;
   const text = `:rotating_light: *SMS bot is down:* Claude API refused the key, so agent replies aren't being answered. ` +
     `Make a new key at console.anthropic.com (check billing), save it as ANTHROPIC_API_KEY in the GitHub repo secrets, and tell Claude to redeploy.\n> ${err.slice(0, 200)}`;
-  await fetch(env.SLACK_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).catch(() => {});
+  await postToChannel(env, text).catch(() => {});
+}
+
+/** Zack 2026-12-04: one Slack bot (Iris) does everything. Posts to #wholesaling-hot-lead with the bot token;
+ *  the old "Wholesale Lead Bot" webhook is only a fallback if the token is missing. */
+async function postToChannel(env: Env, text: string): Promise<boolean> {
+  if (env.SLACK_BOT_TOKEN) {
+    const out = await slack(env, "chat.postMessage", { channel: OFFER_CHANNEL, text, unfurl_links: false });
+    if (out.ok) return true;
+  }
+  if (!env.SLACK_WEBHOOK_URL) return false;
+  const res = await fetch(env.SLACK_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+  if (!res.ok) console.error("slack webhook failed", res.status, await res.text());
+  return res.ok;
 }
 
 /** Safety net: answer agents whose text never reached us (GHL webhook missed or failed). */
@@ -504,15 +517,14 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
   // says they have a house for us, ping Slack right away, before it qualifies. Once per contact.
   if (env.PROPERTY_PINGS === "on" && decision.has_property && decision.deal !== "qualified" && decision.deal !== "not_qualified" && !tags.includes(PINGED_TAG)) {
     await ghl(env, `/contacts/${contactId}/tags`, "POST", { tags: [PINGED_TAG] });
-    if (env.SLACK_WEBHOOK_URL) {
+    if (env.SLACK_BOT_TOKEN || env.SLACK_WEBHOOK_URL) {
       const who = [contact.firstName, contact.lastName].filter(Boolean).join(" ") || contact.phone || "An agent";
       const where = [contact.city, contact.state].filter(Boolean).join(", ");
       const ghlUrl = `https://app.gohighlevel.com/v2/location/${env.GHL_LOCATION_ID}/contacts/detail/${contactId}`;
       const text = `👀 *Agent has a house*: ${who}${where ? ` (${where})` : ""}\n> ${last.body.slice(0, 300).replace(/\n/g, " ")}\n` +
         (decision.reply.trim() ? `Bot replied: _${decision.reply.trim().slice(0, 300)}_\n` : "") +
         `Still vetting it. You'll get the full card if it qualifies. <${ghlUrl}|Open in GHL>`;
-      const res = await fetch(env.SLACK_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
-      if (!res.ok) console.error("slack ping failed", res.status, await res.text());
+      await postToChannel(env, text);
     }
   }
   // Only qualified leads go to Slack (Zack 2026-10-20, again 2026-10-22). A handoff about a house that
@@ -521,14 +533,7 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
   if (qualified || (decision.handoff && decision.lead?.address?.trim())) {
     const card = qualifiedLeadCard(decision.lead, contact, contactId, env, qualified);
     await ghl(env, `/contacts/${contactId}/notes`, "POST", { body: card.replace(/[*_]/g, "") });
-    if (qualified && env.SLACK_WEBHOOK_URL) {
-      const res = await fetch(env.SLACK_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: card }),
-      });
-      if (!res.ok) console.error("slack post failed", res.status, await res.text());
-    }
+    if (qualified) await postToChannel(env, card);
   }
   return true;
 }

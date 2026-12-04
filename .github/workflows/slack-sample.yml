@@ -11,5 +11,6 @@ jobs:
       - name: Post the sample card
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
         run: |
-          curl -sS --fail -X POST -H 'Content-Type: application/json' --data @scripts/sample_lead_card.json "$SLACK_WEBHOOK_URL"
+          python scripts/slack_post.py --json scripts/sample_lead_card.json

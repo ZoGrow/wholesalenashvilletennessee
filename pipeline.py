@@ -686,15 +686,15 @@ def write_summary(target, scraped, cap, sent, removed, test=False):
         w.writerow([now.date().isoformat(), now.strftime("%H:%M"), "yes" if test else "no",
                     target, scraped, len(sent), leftover] + [tally.get(r, 0) for r in REASONS])
 
-    hook = os.environ.get("SLACK_WEBHOOK_URL")
+    hook = os.environ.get("SLACK_BOT_TOKEN") or os.environ.get("SLACK_WEBHOOK_URL")
     if hook and (not test or len(sent) >= 20):  # so Zack sees every run without asking
         top = ", ".join(f"{v} {k}" for k, v in sorted(tally.items(), key=lambda kv: -kv[1])[:4])
         text = (f"📤 *{'Top-up run' if test else 'Daily outreach'} done:* {len(sent)} texts sent to new agents\n"
                 f"🔎 Scraped {scraped} agents (target {target})" + (f"\n🚫 Skipped: {top}" if top else ""))
         try:
-            req = urllib.request.Request(hook, data=json.dumps({"text": text}).encode(),
-                                         headers={"Content-Type": "application/json"}, method="POST")
-            urllib.request.urlopen(req, timeout=30).read()  # Slack answers plain "ok", not JSON
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
+            from slack_post import post as slack_post  # posts as Iris (Zack 2026-12-04)
+            slack_post(text)
         except Exception as e:
             print(f"Slack summary failed: {e}")
 

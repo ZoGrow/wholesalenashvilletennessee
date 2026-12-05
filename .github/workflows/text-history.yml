@@ -1,0 +1,31 @@
+name: Text history for the dashboard
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First day to count (YYYY-MM-DD, Central). Blank = 35 days ago"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count every text in GHL by day (read-only)
+        env:
+          GHL_TOKEN: ${{ secrets.GHL_TOKEN }}
+          GHL_LOCATION_ID: ${{ secrets.GHL_LOCATION_ID }}
+          START: ${{ inputs.start }}
+        run: python scripts/text_history.py "$START"
+      - name: Save the result to the repo
+        run: |
+          git config user.name "lead-pipeline"
+          git config user.email "lead-pipeline@users.noreply.github.com"
+          git add stats/text_history.json
+          git commit -m "Text history" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main

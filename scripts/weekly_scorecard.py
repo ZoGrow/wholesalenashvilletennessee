@@ -1,3 +1,4 @@
+import json
 """Weekly scorecard: texts sent (stats/history.csv) and lead counts by GHL tag, compared with last week's
 snapshot in stats/scorecard.csv. Posts to Slack when SLACK_WEBHOOK_URL is set."""
 import sys
@@ -63,6 +64,7 @@ if os.path.exists(SNAP):
     rows = list(csv.DictReader(open(SNAP)))
     prev = rows[-1] if rows else None
 PREVIEW = os.environ.get("PREVIEW") == "true"  # check the numbers without saving a snapshot or posting
+json.dump({"date": today.isoformat(), **now}, open("stats/tag_totals.json", "w"), indent=1)  # latest totals for the numbers dashboard
 new = not os.path.exists(SNAP)
 with open(SNAP if not PREVIEW else os.devnull, "a", newline="") as f:
     w = csv.DictWriter(f, fieldnames=["date"] + [t for t, _ in TAGS])

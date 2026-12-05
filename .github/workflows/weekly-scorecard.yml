@@ -29,6 +29,6 @@ jobs:
         run: |
           git config user.name "lead-pipeline"
           git config user.email "lead-pipeline@users.noreply.github.com"
-          git add stats/scorecard.csv stats/scorecard_latest.txt stats/scorecard_preview.txt 2>/dev/null || git add stats/scorecard.csv stats/scorecard_latest.txt
+          git add stats/scorecard.csv stats/scorecard_latest.txt stats/scorecard_preview.txt stats/tag_totals.json 2>/dev/null || git add stats/scorecard.csv stats/scorecard_latest.txt
           git commit -m "Weekly scorecard" || exit 0
           git pull --rebase origin main && git push origin HEAD:main

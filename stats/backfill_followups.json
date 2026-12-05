@@ -1,31 +1,29 @@
 {
- "mode": "apply",
- "candidates": 87,
+ "mode": "list",
+ "candidates": 35,
  "skipped": {
-  "already scheduled": 302,
-  "skip tag": 140,
-  "they texted last (bot answers)": 36
+  "already scheduled": 586,
+  "skip tag": 237,
+  "they texted last (bot answers)": 55
  },
  "scheduled_per_day": {
-  "2026-11-20": 40,
-  "2026-11-21": 40,
-  "2026-11-22": 7
+  "2026-12-06": 35
  },
  "sample": [
+  "Miriam Barraza (Temple)",
+  "Aaron Boone (Liberty)",
+  "Derek Wilber (Saginaw)",
   "Joyce Jaeger (Baker)",
-  "Grant Waters (Mandeville)",
-  "Devan Hope (Bryant)",
-  "Maryanne \"MAC\" Campbell (Little Rock)",
-  "Tim Clark (Cabot)",
-  "George Roser (Hernando)",
-  "Christy Sumrall Purvis (Laurel)",
-  "Brandon McDonald (Biloxi)",
+  "Jason Stanley (Albany)",
+  "Robbie Ingle (Deridder)",
+  "Marie Willis (Jonesboro)",
+  "Denise Cunningham (Alexander)",
+  "Becky English (Hattiesburg)",
+  "Samantha Botley (McComb)",
   "Jeffrey Dillon (Ridgeland)",
-  "Macayla Mcghee (Mobile)",
-  "Alexa Crow (Decatur)",
-  "Asher Leist (Guntersville)",
-  "Jessica Wilburn (Huntsville)",
+  "Jeannie Thorn (Mobile)",
   "Candy Creekmore (Huntsville)",
-  "Tamika Gaines (Birmingham)"
+  "Ainsley Runels (Huntsville)",
+  "Colette George (Kingsport)"
  ]
 }

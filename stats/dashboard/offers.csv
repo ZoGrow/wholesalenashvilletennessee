@@ -1,0 +1,88 @@
+id,date,agent,address,amount
+87,2026-12-05,I35 Group (Keller Williams Realty),"301 Leo Ln, Killeen, TX 76542",120500
+86,2026-12-04,Nancy Wilmeth,"417 N 14th St, Broken Arrow, OK 74012",73000
+85,2026-12-03,Sam Beck,"2270 Green Rd, Cleveland (University Heights), OH 44121",18500
+84,2026-12-03,Ali Huneiti,"205 S Prairie Ave, Petrolia, TX 76377",22000
+83,2026-12-03,A.H.I. Global Llc,"3612 NE 13th Ave, Amarillo, TX 79107",49500
+82,2026-12-02,Amber Lee Holder,"1117 Standish St, Floresville, TX 78114",83000
+81,2026-12-02,Jennifer Carroll-Medrano,"1104 NW 52nd St, Lawton, OK 73505",82000
+80,2026-12-02,Leslie Hammonds,"701 SW Monroe Ave, Lawton, OK 73501",74500
+79,2026-12-02,Nathaniel Kaufmann,"1399 W Empire Ln, Joplin, MO 64801",45000
+78,2026-12-02,Michele Ward,"2534 N National Ave, Springfield",37500
+77,2026-12-02,Steven Norris,"1019 S 15th St, Terre Haute, IN 47807",26500
+76,2026-12-01,Julie Williams,"1402 Gold Stream Dr, Webb City, MO 64870",125000
+75,2026-12-01,Angela Thompson,"239 Austin Ave, Decatur, AR 72722",70000
+74,2026-11-29,Lisa A. Mills,"20261 Forrer St, Detroit, MI 48235",15000
+73,2026-11-29,Jim Matheos,"10405 Linnet Ave, Cleveland, OH 44111",20000
+72,2026-11-29,Whitney Shoemaker,"11119 E 28th Pl, Tulsa, OK 74129",55000
+71,2026-11-25,Amber Redman,"3835 Palmer St, Lansing, MI 48910",55000
+70,2026-11-23,Michelle Rich,"409 Genoa Ave NW, Massillon, OH 44646",75000
+69,2026-11-23,Sharon Tarnovich,"1276 Andrew Ave, Salem, OH 44460",75000
+68,2026-11-21,Kristen Paulina,,155000
+67,2026-11-20,Eric J Corder,"1300 Juliana St, Parkersburg, WV 26101",55000
+66,2026-11-20,Don Kerr,"1520 Runabout Rd, Pfafftown, NC 27040",100000
+65,2026-11-20,Lance Jenkins,"925 S Franklin Rd, Mount Airy, NC 27030",145000
+64,2026-11-20,Christopher Serra,"690 4th Ave, Troy, NY 12182",80000
+63,2026-11-20,Pamela Porter,"736 Daphne Ct, Forest Park (Cincinnati), OH 45240",105000
+62,2026-11-20,Sharon White,"217 W Washington Center Rd, Fort Wayne, IN 46825",135000
+61,2026-11-19,Missy Witter,"4919 E Carroll Rd, Lakeland, FL 33801",55000
+60,2026-11-19,Kristen Paulina,"961 S. Tinley and 462 Kay Drive, Denham Springs, LA",150000
+59,2026-11-17,Alyson Mcstay,"128 Morning Glory Ln, Waggaman (Westwego), LA 70094",90000
+58,2026-11-17,Alissa Switzer,"315 Stewart Ave, West Monroe, LA 71292",15000
+57,2026-11-13,Brad Morris,"40 County Road 383, Wynne, AR 72396",80000
+56,2026-11-12,Jon Pianalto,"950 N Applebury Dr, Fayetteville, AR 72701",425000
+55,2026-11-12,Latoya Sergent,"2401 Linda Cv, Jacksonville, AR 72076",82000
+54,2026-11-12,Dakota Shannon,"823 Kercher St, Miamisburg, OH 45342",100000
+53,2026-11-10,Deb Long,"178 Cove Ln, Pelham, AL 35124",180000
+52,2026-11-10,Jasper Cleage,"5082 Falling Creek Ln, Birmingham, AL 35235",70000
+51,2026-11-10,Brandon Hawkins,"985 Pomona Rd, Crossville, TN 38571",170000
+50,2026-11-10,"Dave Watson, Manager","11210 S Erie Ave, Tulsa, OK 74137",315000
+49,2026-11-10,Mary Queen Johnson,"1001 E Lexington Ave, High Point, NC",45000
+48,2026-11-10,Lavera D Coleman,,36400
+47,2026-11-09,Rhett S. Barnes,"152 Matheson Dr, Clarksville, TN 37043",130000
+46,2026-11-09,Dialine Booker,"1209 S Lions Gate Dr, Memphis, TN 38116",145000
+45,2026-11-09,Michele Johnston,"383 E Nolley Dr, Collierville, TN 38017",275000
+44,2026-11-09,Jennifer Mcdonald,"7922 Allen Glen Ln, Olive Branch, MS 38654",135000
+43,2026-11-09,Michelle Smith,"81 Jessie Ave, Brighton, TN 38011",155000
+42,2026-11-09,Jennifer Blackwell,"3606b Magnolia Dr, Sand Springs, OK 74063",130000
+41,2026-11-09,Cindy Garvey,"1101 Spencer Creek Pass, Franklin, TN 37069",425000
+40,2026-11-06,Amy Kerber,"6605 Newton Ave S, Richfield, MN 55423",202000
+39,2026-11-06,Brandon C Jonker,"6291 138th Ave, Holland, MI 49423",405000
+38,2026-11-06,Ginger Baxter,"451 White Ave, Muskegon, MI 49442",65000
+37,2026-11-06,"Drew Robinson, Agent","21146 Eveleth St NE, East Bethel, MN 55011",200000
+36,2026-11-06,"Ryan Hicks, Agent","14306 Wickersham Ln, Houston, TX 77077",120000
+35,2026-11-05,Carl J. Herber,"28 York Ct, Baltimore, MD 21218",100000
+34,2026-11-05,"Marla Jean Alstead, Agent","7113 Kyle Ave N, Brooklyn Park, MN",145000
+33,2026-11-03,Terri Dean,"3919 McCalley Pl SW, Huntsville, AL 35805",60000
+32,2026-11-03,Nikki Wolfe,"2948 116th St, Toledo, OH 43611",45000
+31,2026-11-02,Michelle Ruston,"11022 Old Hammond Hwy, Baton Rouge, LA 70816",76000
+30,2026-11-02,Scott Gasaway And Haylee Powders,"417 N 14th St, Broken Arrow, OK 74012",60000
+29,2026-11-02,Jeri Patrick,"4 Castaway Pl, Savannah, GA 31410",225000
+28,2026-10-30,Kat White,"7509 E 28th St, Tulsa, OK 74129",85000
+27,2026-10-30,Kesia Samborski,"300 N Fretz Ave, Edmond, OK 73003",115000
+26,2026-10-30,Barbara Wash,"12825 E 13th Pl, Tulsa, OK 74128",95000
+25,2026-10-29,Raquel Sanchez,"23311 Sawmill Pass, Spring, TX 77373",150000
+24,2026-10-29,Mon-Cheri Robinson,"312 Brandiwood Ct, Old Hickory (Nashville), TN 37138",215000
+23,2026-10-29,David Trueb,"10004 Lily Flagg Cir SE, Huntsville, AL 35803",120000
+22,2026-10-29,"Toni Campbell, Realtor","2720 Carlisle Ave, Orlando, FL 32826",173000
+21,2026-10-29,East Dallas Real Estate Group - Paragon Realtors,"6412 Patrick Dr, Dallas, 75214",610000
+20,2026-10-28,Allison Spader-Keister,"100 Morningside Ln, Columbia, TN 38401",210000
+19,2026-10-28,"David Dutze, Agent","401 N Oleander St, Grand Saline, TX 75140",51000
+18,2026-10-27,Jose A Perez,"2302 Vincent Rd, Orlando, FL 32817",155000
+17,2026-10-27,Daven Henry,"3602 E Mohawk Ave, Tampa, FL 33610",105000
+16,2026-10-27,Casey Johnson,"3411 29th Ave, Meridian",33000
+15,2026-10-27,Katrini Goshay,"4208 Bishop Cir NW, Huntsville, AL 35810",55000
+14,2026-10-27,Dani Blair,"301 S Harding St, Haskell, AR 72015",55000
+13,2026-10-26,Christi Coffey,12933 waters edge Camby in,276000
+12,2026-10-26,Stephanie Andrew,"1300 Benton Ln, Reidsville, NC 27320",225000
+11,2026-10-26,Linda Escobar,"1017 South St, Henderson, NC 27536",55000
+10,2026-10-23,John Kurtz,"5331 Lewhaven Dr, Charlotte, NC 28208",150000
+9,2026-10-22,Patrick Babb,"10601 Quarter Horse Ln, 37363",667000
+8,2026-10-22,Andrew Malloy,"1011 Matthew Ave Nashville, TN 37216",219000
+7,2026-10-21,Cynthia Brooks,"143 Low Brook Ct NE, Cleveland, TN 37312",77500
+6,2026-10-20,Lavera D Coleman,"3341 Seaforth Dr, Memphis, TN 38127 ( Valid for 24 hours )",36400
+5,2026-10-20,Fredrick Cunningham,"3781 Walsingham Dr, Memphis, TN 38128",46500
+4,2026-10-20,David Lorrison,"7524 3rd Rd, Bartlett, TN 38135",231000
+3,2026-10-20,Steph Buell,"1005 Calvert St, Nashville, TN 37216",278000
+2,2026-10-19,Jade Utley,"2404 Buchanan St, Nashville, TN 37208",170000
+1,2026-10-10,Lisa Eden,,85000

@@ -1,4 +1,3 @@
-import json
 """Weekly scorecard: texts sent (stats/history.csv) and lead counts by GHL tag, compared with last week's
 snapshot in stats/scorecard.csv. Posts to Slack when SLACK_WEBHOOK_URL is set."""
 import sys

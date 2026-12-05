@@ -19,8 +19,8 @@ start = datetime(first.year, first.month, first.day, tzinfo=CT)
 _lock, _last = threading.Lock(), [0.0]
 def get(path):
     for attempt in range(6):
-        with _lock:  # stay under GHL's 100 requests / 10 s
-            wait = _last[0] + 0.12 - time.time()
+        with _lock:  # ~5 requests a second, leaving room under GHL's 100 / 10 s for the live SMS bot
+            wait = _last[0] + 0.2 - time.time()
             if wait > 0: time.sleep(wait)
             _last[0] = time.time()
         try:
@@ -79,7 +79,7 @@ def one(c):
                 if d is not None:
                     d["replies"] += 1; d["agents_replied"].add(c["contactId"])
 
-with ThreadPoolExecutor(8) as ex:
+with ThreadPoolExecutor(4) as ex:
     for i, _ in enumerate(ex.map(one, convs)):
         if i % 2000 == 0: print(i, flush=True)
 

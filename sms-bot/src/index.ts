@@ -771,14 +771,14 @@ function autoOffer(lead: Lead, env: Env): { price: number; why: string } {
   const psf = REPAIR_PSF[(lead?.repair_level || "").toLowerCase().replace(/[\s-]+/g, "_")];
   if (!psf || !sqft) return { price: 0, why: "no repair level from the agent's description or photos" };
   // Zack 2026-12-01: auto offers weren't going out because small towns have no Zillow sales within 0.5 mi.
-  // Comps only ever raise the ARV above the Zestimate, so with no close comps we use the Zestimate alone
-  // (the conservative number) instead of holding the offer.
+  // With no close comps we use the Zestimate instead of holding the offer. Zack 2026-12-05: with close comps,
+  // the comps ARE the ARV, even below the Zestimate (buyers price off comps).
   const c = lead?.arv_comps || "";
   const dists = [...c.matchAll(/(\d*\.?\d+)\s*mi\b/gi)].map((m) => parseFloat(m[1]));
   const close = !!comps && (dists.some((d) => d <= 0.5) || /same street|next door|same block|same subdivision/i.test(c))
     && !/weak|not a good|no (other |good )?comps|much (larger|smaller)|different city/i.test(c);
   if (!close && !zest) return { price: 0, why: "no Zestimate and no close comps" };
-  const arv = close ? Math.max(comps!, zest || 0) : zest!, repairs = Math.round(psf * sqft / 500) * 500;
+  const arv = close ? comps! : zest!, repairs = Math.round(psf * sqft / 500) * 500;
   const pct = Number(env.ARV_PERCENT || "70"), fee = Number(env.ASSIGNMENT_FEE || "10000");
   const buyer = arv * pct / 100 - repairs, max = Math.min((buyer - fee) / (1 + EMD_PERCENT / 100), buyer - fee - EMD_MIN);
   const open = Math.floor(max / 500) * 500 /* Zack 2026-11-29: pitch the max offer first */;
@@ -799,6 +799,16 @@ const emd = (price: number) => Math.max(EMD_MIN, Math.round(price * EMD_PERCENT 
 const CALCULATOR_URL = "https://claude.ai/artifact/N7qkPw3VY59ugckT9AhMvV";
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
+/** Zack 2026-12-05: 3 of 4 contracts died because buyers offered well under our projection. ARV must come from
+ *  the area's sold comps, even when they're below the Zestimate; the Zestimate is only the fallback when there
+ *  are no usable comps. Usable = the bot's arv_comps lists real sales (not "none/not pulled/weak"). */
+function compsUsable(lead: Lead | undefined): boolean {
+  const c = lead?.arv_comps || "";
+  if (!dollars(lead?.arv_value) && !dollars(lead?.arv_range)) return false;
+  if (!/sold/i.test(c)) return false;
+  return !/no (nearby |usable |verified |other |good )?(sold )?comps|not pulled|none found|comps? (not|un)available|weak|not a good|different city|nearby_sold empty/i.test(c);
+}
+
 /** Zack's deal calculator, run on what the bot learned (Zack 2026-10-22): ARV = comps (never under
  *  the Zestimate), repairs = level x sqft, buyer pays ARV x 70% - repairs, max offer = buyer - fee - EMD (1% of offer),
  *  open ~10% under max. Falls back to the bot's rough numbers when it doesn't have enough to calculate. */
@@ -808,7 +818,7 @@ function dealReport(lead: Lead, env: Env): string {
   const zest = dollars(lead?.zestimate), comps = dollars(lead?.arv_value) ?? dollars(lead?.arv_range);
   const sqft = num(lead?.sqft) ?? num((lead?.beds_baths_sqft || "").match(/([\d,]{3,6})\s*(sq|sf)/i)?.[1]);
   const asking = /^\s*unknown/i.test(lead?.asking_price || "") ? null : dollars(lead?.asking_price); // "unknown (…~$40k repairs)" isn't a price
-  const arv = Math.max(comps || 0, zest || 0) || null;
+  const arv = (compsUsable(lead) ? comps : zest) || comps || null;
   const level = (lead?.repair_level || "").toLowerCase().replace(/[\s-]+/g, "_");
   const psf = REPAIR_PSF[level] ?? null;
   const repairs = psf && sqft ? Math.round(psf * sqft / 500) * 500 : dollars(lead?.repairs);
@@ -818,7 +828,7 @@ function dealReport(lead: Lead, env: Env): string {
   }
   const pct = Number(env.ARV_PERCENT || "70"), fee = Number(env.ASSIGNMENT_FEE || "10000");
   const buyer = arv * pct / 100 - repairs, max = Math.min((buyer - fee) / (1 + EMD_PERCENT / 100), buyer - fee - EMD_MIN), open = Math.floor(max / 500) * 500 /* Zack 2026-11-29: pitch the max offer first */;
-  const arvHow = comps && comps >= (zest || 0) ? `from sold comps${sqft && comps ? `, ~$${Math.round(comps / sqft)}/sqft` : ""}` : "Zestimate (comps came in lower)";
+  const arvHow = compsUsable(lead) && comps ? `from sold comps${sqft ? `, ~$${Math.round(comps / sqft)}/sqft` : ""}${zest && comps < zest ? `, under the ${usd(zest)} Zestimate` : ""}` : "Zestimate, no usable comps";
   const repHow = psf && sqft ? `${level.replace("_", " ")}, $${psf}/sqft × ${sqft.toLocaleString("en-US")} sqft` : "bot's estimate";
   let verdict = "";
   if (asking) {

@@ -1,18 +1,17 @@
-📈 *Weekly scorecard* (week ending Nov 16)
+📈 *Weekly scorecard* (week ending Dec 5)
 
-📤 Texts sent: *3,988* (from 6,774 agents scraped, 20,129 agents texted all-time)
+📤 Texts sent: *5,000* (from 8,301 agents scraped, 35,030 agents texted all-time)
 
-Agents who replied: *+714* this week (2,644 total)
-Warm (something later): *+146* this week (445 total)
-Qualified leads: *+52* this week (165 total)
-Didn't qualify: *+124* this week (512 total)
-Handed to you: *+55* this week (216 total)
+Agents who replied: *+723* this week (5,046 total)
+Warm (something later): *+133* this week (836 total)
+Qualified leads: *+18* this week (232 total)
+Didn't qualify: *+180* this week (1,027 total)
+Handed to you: *+33* this week (312 total)
 
-Reply rate: 17.9% of this week's texts
+Reply rate: 14.5% of this week's texts
 
-🎯 Qualified leads you made an offer on: *53 of 164* (32%, goal 90%)
-No offer yet: Amy Bellard, Sharon L Harmon, Karen Bridges, Jimmy Stewart, Victoria Pickard, Don Johnston Jr, Brooke Tkach, Marc B. Oppenhuizen and more
+🎯 Lead-to-offer rate: couldn't check (HTTP Error 429: Too Many Requests)
 
-Opted out: *+81* this week (694 total)
-First text failed: *+111* this week (751 total)
-Bot text blocked by carrier: *+25* this week (130 total)
+Opted out: *+147* this week (1,210 total)
+First text failed: *+116* this week (1,287 total)
+Bot text blocked by carrier: *+42* this week (267 total)

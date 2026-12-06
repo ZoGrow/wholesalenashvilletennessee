@@ -73,7 +73,8 @@ with open(f"{OUT}/weekly.csv", "w", newline="") as f:
     for a, b in zip(keys, keys[1:]):
         da, db = date.fromisoformat(a), date.fromisoformat(b)
         w.writerow([a, (db - da).days, "yes" if (db - da).days < 7 or db.weekday() != 0 else "no"]
-                   + [num(snaps[b][t]) - num(snaps[a][t]) for _, t in tags] + [byweek[a][c] for c in dsum + ["offers"]])
+                   + [num(snaps[b][t]) - num(snaps[a][t]) for _, t in tags]
+                   + [("" if c in ("total_texts", "follow_ups") and a < th.get("from", "9999") else byweek[a][c]) for c in dsum + ["offers"]])
 
 last = snaps[keys[-1]]
 with open(f"{OUT}/totals.csv", "w", newline="") as f:

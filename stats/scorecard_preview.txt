@@ -1,4 +1,4 @@
-📈 *Weekly scorecard* (week ending Dec 5)
+📈 *Weekly scorecard* (week ending Dec 6)
 
 📤 Texts sent: *5,000* (from 8,301 agents scraped, 35,030 agents texted all-time)
 
@@ -10,7 +10,8 @@ Handed to you: *+33* this week (312 total)
 
 Reply rate: 14.5% of this week's texts
 
-🎯 Lead-to-offer rate: couldn't check (HTTP Error 429: Too Many Requests)
+🎯 Qualified leads you made an offer on: *82 of 231* (35%, goal 90%)
+No offer yet: Vy Le Ton, Danielle Reed, Irene Lindsey, Nikki Hall, Bailey Braunecker, Jerome Vinson, Kristina Berezhna, Stewart Shankel and more
 
 Opted out: *+147* this week (1,210 total)
 First text failed: *+116* this week (1,287 total)

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "apify-daily-lead": 35030,
  "agent-replied": 5046,
  "warm-lead": 836,
@@ -8,5 +8,9 @@
  "hot-lead": 312,
  "opted-out": 1210,
  "text-not-sent": 1287,
- "carrier-blocked": 267
+ "carrier-blocked": 267,
+ "offer-countered": 14,
+ "offer-accepted": 1,
+ "under-contract": 0,
+ "deal-closed": 0
 }

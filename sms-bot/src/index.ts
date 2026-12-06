@@ -210,19 +210,32 @@ async function answerMissed(env: Env): Promise<void> {
   }
 }
 
-/** Zack 2026-10-20: after he texts an offer, follow up within 24 hours if the agent doesn't answer,
- *  once more 2 days after that, then stop. Any reply from the agent leaves it to Zack.
- *  Handed-off leads are few, so each hourly run checks a slice of them in rotation. */
+/** Offer follow-ups. Zack 2026-12-06 (replaces the 2-nudge rule of 2026-10-20): if the agent doesn't answer an
+ *  offer, follow up after ~24 hours, then every few days (OFFER_NUDGE_GAP_H) up to OFFER_MAX_NUDGES. If the agent
+ *  said they'd talk to the seller / get back on a day (offer-wait-YYYY-MM-DD, set by offerResponseCheck) and then
+ *  went quiet, follow up the day after, then on the same cadence. Any other reply, a counter, a yes or a no is
+ *  Zack's turn. Each hourly run checks a slice of offered leads in rotation. */
+const OFFER_MAX_NUDGES = 6, OFFER_NUDGE_GAP_H = 72, OFFER_FOLLOW_DAYS = 45;
+const OFFER_WAIT_PREFIX = "offer-wait-";
+const OFFER_DONE_TAGS = ["offer-accepted", "offer-declined", "offer-countered", "under-contract", "deal-closed"];
 async function runOfferFollowUps(env: Env): Promise<void> {
   const hour = Number(new Date().toLocaleString("en-US", { timeZone: "America/Chicago", hour: "numeric", hour12: false }));
   if (hour < 9 || hour >= 18) return;
   await sendPendingOffers(env).catch((e) => console.error("pending offers failed", e));
-  const res = await ghl(env, "/contacts/search", "POST", {
-    locationId: env.GHL_LOCATION_ID, page: 1, pageLimit: 100,
-    filters: [{ field: "tags", operator: "contains", value: HANDOFF_TAG }],
-  });
-  const all: any[] = res.contacts ?? [];
-  const start = all.length ? ((hour - 9) * OFFER_CHECKS_PER_RUN) % all.length : 0;
+  // Everyone with an offer (offer-sent, all pages) plus the newest hand-offs (offers Zack typed in GHL himself).
+  const byId = new Map<string, any>();
+  for (const [tag, pages] of [[OFFER_TAG, 4], [HANDOFF_TAG, 1]] as const)
+    for (let page = 1; page <= pages; page++) {
+      const res = await ghl(env, "/contacts/search", "POST", {
+        locationId: env.GHL_LOCATION_ID, page, pageLimit: 100,
+        filters: [{ field: "tags", operator: "contains", value: tag }],
+      });
+      for (const c of res.contacts ?? []) byId.set(c.id, c);
+      if ((res.contacts ?? []).length < 100) break;
+    }
+  const all = [...byId.values()].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  // Rotate by the hour count (not the hour of day) so every lead gets its turn across days.
+  const start = all.length ? (Math.floor(Date.now() / 3600_000) * OFFER_CHECKS_PER_RUN) % all.length : 0;
   const slice = [...all.slice(start), ...all.slice(0, start)].slice(0, OFFER_CHECKS_PER_RUN);
   let sent = 0;
   for (const c of slice) {
@@ -249,18 +262,37 @@ async function offerFollowUp(contact: any, env: Env): Promise<boolean> {
     await starConversation(contact.id, env);
     await ghl(env, `/contacts/${contact.id}/tags`, "POST", { tags: [OFFER_TAG] });
   }
+  if (OFFER_DONE_TAGS.some((t) => tags.includes(t))) return false; // they answered yes/no/counter: Zack's turn
+  if (Date.now() - Date.parse(thread[i].at) > OFFER_FOLLOW_DAYS * 86400_000) return false;
   const after = thread.slice(i + 1);
-  if (after.some((m) => m.direction === "inbound")) return false; // they answered: Zack's turn
-  const nudges = after.length;
-  if (nudges >= 2) return false;
+  let lastIn = after.length - 1;
+  while (lastIn >= 0 && after[lastIn].direction !== "inbound") lastIn--;
+  let waited = false;
+  if (lastIn >= 0) {
+    // They replied. Only follow up if they promised to get back by a day that has now passed.
+    const wait = tags.find((t) => t.startsWith(OFFER_WAIT_PREFIX))?.slice(OFFER_WAIT_PREFIX.length);
+    if (!wait || centralDate(0) <= wait) return false;
+    waited = true;
+  }
+  const since = after.slice(lastIn + 1);
+  const nudges = since.filter((m) => m.direction === "outbound").length;
+  if (nudges >= OFFER_MAX_NUDGES) return false;
   const quietFor = Date.now() - Date.parse(thread[thread.length - 1].at);
-  if (quietFor < (nudges === 0 ? 22 : 48) * 3600_000 || quietFor > 10 * 86400_000) return false;
+  if (quietFor < (nudges === 0 ? 20 : OFFER_NUDGE_GAP_H) * 3600_000) return false;
   const first = (contact.firstName || "").trim().split(/\s+/)[0] || "there";
   const name = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
   const addr = (thread[i].body.match(/offer on:?\s*([^\n]+)/i)?.[1] || "").replace(/,?\s*[A-Z]{2}\s*\d{5}.*$/, "").trim();
-  const text = nudges === 0
-    ? `Hi ${name}, just following up on my offer${addr ? ` on ${addr}` : ""}. Has the seller had a chance to look at it?`
-    : `Hi ${name}, checking back on ${addr || "my offer"}. Is the seller open to it, or is there a number that would get it done?`;
+  const on = addr ? ` on ${addr}` : "", it = addr || "the house";
+  const lines = [
+    waited ? `Hi ${name}, were you able to talk with the seller about my offer${on}? Curious what they thought.`
+      : `Hi ${name}, just following up on my offer${on}. Has the seller had a chance to look at it?`,
+    `Hi ${name}, checking back on ${addr || "my offer"}. Is the seller open to it, or is there a number that would get it done?`,
+    `Hi ${name}, any update from the seller on ${it}? I'm still ready to move on it.`,
+    `Hi ${name}, just circling back on ${it}. Is it still available?`,
+    `Hi ${name}, still interested in ${it} if the seller is. Happy to work around their timing.`,
+    `Hi ${name}, last check on ${it}. If it's not a fit right now, no worries. I'm still a buyer if anything changes.`,
+  ];
+  const text = lines[Math.min(nudges, lines.length - 1)];
   if (env.DRY_RUN === "true") {
     await ghl(env, `/contacts/${contact.id}/notes`, "POST", { body: `SMS bot (test mode, not sent) offer follow-up: ${text}` });
   } else await sendSms(contact.id, text, thread, contact, env);
@@ -1526,10 +1558,15 @@ async function offerResponseCheck(contact: any, contactId: string, env: Env): Pr
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const res = await client.messages.create({
     model: MODEL, max_tokens: 300,
-    messages: [{ role: "user", content: `We texted a real estate agent this offer:\n${thread[i].body}\n\nWhat came after, oldest first:\n${after}\n\nBased on the agent's newest text, did the seller accept the offer, decline it, or counter with a different price? Anything else (thinking about it, will present it, questions, no clear answer) is "other". Reply with only JSON like {"status":"accepted|declined|countered|other","counter":"$X or empty","summary":"one short sentence"}` }],
+    messages: [{ role: "user", content: `We texted a real estate agent this offer:\n${thread[i].body}\n\nWhat came after, oldest first:\n${after}\n\nBased on the agent's newest text, did the seller accept the offer, decline it, or counter with a different price? Anything else (thinking about it, will present it, questions, no clear answer) is "other". Today is ${centralDate(0)} (${new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", weekday: "long" })}). If the status is "other" and the agent said they'll present it, talk to the seller, or get back to us, set "check_back" to the date they said (YYYY-MM-DD; "tomorrow", "Monday" etc. resolved from today); if they gave no day, use 2 business days from today. Otherwise "check_back" is empty. Reply with only JSON like {"status":"accepted|declined|countered|other","counter":"$X or empty","check_back":"YYYY-MM-DD or empty","summary":"one short sentence"}` }],
   });
   const text = res.content.map((b) => (b.type === "text" ? b.text : "")).join("");
   const out = JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] ?? "{}");
+  // Zack 2026-12-06: remember when they said they'd get back, so offerFollowUp nudges the day after.
+  const waits = tags.filter((t) => t.startsWith(OFFER_WAIT_PREFIX));
+  const checkBack = /^\d{4}-\d{2}-\d{2}$/.test(out.check_back || "") ? out.check_back : "";
+  if (waits.length && !waits.includes(OFFER_WAIT_PREFIX + checkBack)) await ghl(env, `/contacts/${contactId}/tags`, "DELETE", { tags: waits });
+  if (checkBack && !waits.includes(OFFER_WAIT_PREFIX + checkBack)) await ghl(env, `/contacts/${contactId}/tags`, "POST", { tags: [OFFER_WAIT_PREFIX + checkBack] });
   if (!["accepted", "declined", "countered"].includes(out.status)) return;
 
   const address = (thread[i].body.match(/offer on:?\s*([^\n]+)/i)?.[1] || "").trim();

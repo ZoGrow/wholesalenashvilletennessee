@@ -217,6 +217,9 @@ async function answerMissed(env: Env): Promise<void> {
  *  Zack's turn. Each hourly run checks a slice of offered leads in rotation. */
 const OFFER_MAX_NUDGES = 6, OFFER_NUDGE_GAP_H = 72, OFFER_FOLLOW_DAYS = 45;
 const OFFER_WAIT_PREFIX = "offer-wait-";
+// Zack 2026-12-06: only offers sent from now on get the new follow-ups; older ones keep the old rule
+// (2 nudges at ~24h and +2 days, within 10 days), since some weren't good fits.
+const OFFER_NEW_RULE_FROM = "2026-12-06T22:00";
 const OFFER_DONE_TAGS = ["offer-accepted", "offer-declined", "offer-countered", "under-contract", "deal-closed"];
 async function runOfferFollowUps(env: Env): Promise<void> {
   const hour = Number(new Date().toLocaleString("en-US", { timeZone: "America/Chicago", hour: "numeric", hour12: false }));
@@ -265,6 +268,11 @@ async function offerFollowUp(contact: any, env: Env): Promise<boolean> {
   if (OFFER_DONE_TAGS.some((t) => tags.includes(t))) return false; // they answered yes/no/counter: Zack's turn
   if (Date.now() - Date.parse(thread[i].at) > OFFER_FOLLOW_DAYS * 86400_000) return false;
   const after = thread.slice(i + 1);
+  if (thread[i].at < OFFER_NEW_RULE_FROM) {
+    if (after.some((m) => m.direction === "inbound") || after.length >= 2) return false;
+    const quiet = Date.now() - Date.parse(thread[thread.length - 1].at);
+    if (quiet < (after.length === 0 ? 22 : 48) * 3600_000 || quiet > 10 * 86400_000) return false;
+  }
   let lastIn = after.length - 1;
   while (lastIn >= 0 && after[lastIn].direction !== "inbound") lastIn--;
   let waited = false;

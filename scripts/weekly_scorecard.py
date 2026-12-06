@@ -63,7 +63,10 @@ if os.path.exists(SNAP):
     rows = list(csv.DictReader(open(SNAP)))
     prev = rows[-1] if rows else None
 PREVIEW = os.environ.get("PREVIEW") == "true"  # check the numbers without saving a snapshot or posting
-json.dump({"date": today.isoformat(), **now}, open("stats/tag_totals.json", "w"), indent=1)  # latest totals for the numbers dashboard
+# Deal results for the numbers dashboard (Zack 2026-12-05). The bot tags offer-countered / offer-accepted when an
+# agent answers an offer by text; Zack tags under-contract / deal-closed in GHL.
+DEAL_TAGS = ["offer-countered", "offer-accepted", "under-contract", "deal-closed"]
+json.dump({"date": today.isoformat(), **now, **{t: count(t) for t in DEAL_TAGS}}, open("stats/tag_totals.json", "w"), indent=1)  # latest totals for the numbers dashboard
 new = not os.path.exists(SNAP)
 with open(SNAP if not PREVIEW else os.devnull, "a", newline="") as f:
     w = csv.DictWriter(f, fieldnames=["date"] + [t for t, _ in TAGS])

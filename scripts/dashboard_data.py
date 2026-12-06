@@ -81,3 +81,10 @@ with open(f"{OUT}/totals.csv", "w", newline="") as f:
     w.writerow(["as_of"] + [n for n, _ in tags] + ["offers"])
     w.writerow([keys[-1]] + [num(last[t]) for _, t in tags] + [len(offers)])
 print(open(f"{OUT}/weekly.csv").read()); print(open(f"{OUT}/totals.csv").read())
+
+# deal results, all-time, from the latest GHL tag counts
+if os.path.exists(f"{S}/tag_totals.json"):
+    t = json.load(open(f"{S}/tag_totals.json"))
+    with open(f"{OUT}/deals.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["as_of", "offers", "countered", "accepted", "under_contract", "closed"])
+        w.writerow([t["date"], len(offers), t.get("offer-countered", 0), t.get("offer-accepted", 0), t.get("under-contract", 0), t.get("deal-closed", 0)])

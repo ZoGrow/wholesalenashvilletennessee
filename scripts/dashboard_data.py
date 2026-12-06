@@ -64,12 +64,16 @@ keys = sorted(snaps)
 tags = [("texted", "apify-daily-lead"), ("replied", "agent-replied"), ("warm", "warm-lead"), ("qualified", "qualified-lead"),
         ("not_qualified", "not-qualified"), ("hot", "hot-lead"), ("opted_out", "opted-out")]
 with open(f"{OUT}/weekly.csv", "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["week_of", "days", "in_progress"] + [n for n, _ in tags] + ["offers"])
+    dsum = ["scraped", "sent_to_ghl", "total_texts", "follow_ups"]
+    monday = lambda k: str(date.fromisoformat(k) - timedelta(days=date.fromisoformat(k).weekday()))
+    byweek = defaultdict(lambda: defaultdict(int))
+    for k, v in day.items():
+        for c in dsum + ["offers"]: byweek[monday(k)][c] += v.get(c, 0)
+    w = csv.writer(f); w.writerow(["week_of", "days", "in_progress"] + [n for n, _ in tags] + dsum + ["offers"])
     for a, b in zip(keys, keys[1:]):
         da, db = date.fromisoformat(a), date.fromisoformat(b)
-        offs = sum(v for k, v in offers_by_day.items() if a <= k < b)
         w.writerow([a, (db - da).days, "yes" if (db - da).days < 7 or db.weekday() != 0 else "no"]
-                   + [num(snaps[b][t]) - num(snaps[a][t]) for _, t in tags] + [offs])
+                   + [num(snaps[b][t]) - num(snaps[a][t]) for _, t in tags] + [byweek[a][c] for c in dsum + ["offers"]])
 
 last = snaps[keys[-1]]
 with open(f"{OUT}/totals.csv", "w", newline="") as f:

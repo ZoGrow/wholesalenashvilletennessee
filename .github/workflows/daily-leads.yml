@@ -6,7 +6,8 @@ on:
     # GitHub only speaks UTC and sometimes skips or delays a scheduled run, so the
     # gate step below runs only from 10am Chicago time and only if today's run
     # hasn't already happened (checked in stats/history.csv).
-    - cron: "0,30 15-17 * * 1-5"
+    # Zack 2026-12-08: GitHub skipped/delayed Mon 12-07 and Tue 12-08 (fired at 9:51pm). More slots, wider window.
+    - cron: "7,22,37,52 15-18 * * 1-5"
   workflow_dispatch:        # lets you run it by hand from the Actions tab
     inputs:
       limit:
@@ -42,8 +43,8 @@ jobs:
           fi
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
           hour=$(TZ=America/Chicago date +%-H)
-          if [ "$hour" -lt 10 ] || [ "$hour" -ge 13 ]; then
-            echo "Outside 10am-1pm Central; skipping."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0
+          if [ "$hour" -lt 10 ] || [ "$hour" -ge 14 ]; then
+            echo "Outside 10am-2pm Central; skipping."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if grep -q "^$(date -u +%F),[^,]*,no," stats/history.csv 2>/dev/null; then
             echo "Today's run already happened; skipping."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0

@@ -1,26 +1,26 @@
 {
  "mode": "send",
- "tagged": 35929,
+ "tagged": 36001,
  "eligible": 0,
  "skipped": {
+  "tag agent-replied": 5214,
+  "tag opted-out": 1035,
+  "bad number (Unable to send messa)": 8,
   "dnd": 1115,
-  "tag agent-replied": 5086,
   "bad number (Error 30003 - Number)": 3,
-  "they replied": 1389,
-  "tag opted-out": 1017,
   "bad number (Error 21211 - Invali)": 1,
   "tag dnd-skipped": 28,
   "bad number (Error 30007 - Messag)": 2,
-  "bad number (Unable to send messa)": 2,
   "bad number (Error 30008 - Messag)": 1,
   "no messages": 12,
+  "they replied": 1373,
   "tag not-qualified": 2,
   "tag hot-lead": 4
  },
  "errors": {
+  "Unable to send message, please contact support!": 8,
   "Error 30003 - Number unreachable or out of service.": 3,
   "Error 30007 - Message blocked due to carrier policies. This often happens if content viola": 2,
-  "Unable to send message, please contact support!": 2,
   "Error 21211 - Invalid \"To\" number format. Please check and try again.": 1,
   "Error 30008 - Message failed due to unknown error. Retry or check Twilio logs.": 1
  },

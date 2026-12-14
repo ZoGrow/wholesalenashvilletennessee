@@ -1,22 +1,21 @@
 {
  "mode": "send",
- "tagged": 37958,
+ "tagged": 37988,
  "eligible": 0,
  "skipped": {
-  "tag agent-replied": 5564,
-  "dnd": 1201,
-  "tag opted-out": 1082,
-  "bad number (Error 30003 - Number)": 3,
-  "bad number (Error 30008 - Messag)": 3,
+  "tag agent-replied": 5573,
+  "bad number (Error 30006 - Landli)": 2,
+  "they replied": 1388,
+  "dnd": 1203,
+  "tag opted-out": 1083,
   "tag dnd-skipped": 28,
   "no messages": 12,
-  "they replied": 1385,
+  "read error 401": 4,
   "tag not-qualified": 2,
   "tag hot-lead": 4
  },
  "errors": {
-  "Error 30003 - Number unreachable or out of service.": 3,
-  "Error 30008 - Message failed due to unknown error. Retry or check Twilio logs.": 3
+  "Error 30006 - Landline or non-mobile number. Cannot receive SMS.": 2
  },
  "sent": 0,
  "delivered": 0,

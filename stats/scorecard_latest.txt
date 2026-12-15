@@ -1,18 +1,18 @@
-📈 *Weekly scorecard* (week ending Dec 14)
+📈 *Weekly scorecard* (week ending Dec 15)
 
-📤 Texts sent: *3,000* (from 4,922 agents scraped, 37,958 agents texted all-time)
+📤 Texts sent: *4,000* (from 6,586 agents scraped, 38,924 agents texted all-time)
 
-Agents who replied: *+519* this week (5,571 total)
-Warm (something later): *+98* this week (940 total)
-Qualified leads: *+8* this week (241 total)
-Didn't qualify: *+140* this week (1,171 total)
-Handed to you: *+14* this week (327 total)
+Agents who replied: *+187* this week (5,758 total)
+Warm (something later): *+38* this week (978 total)
+Qualified leads: *+0* this week (241 total)
+Didn't qualify: *+37* this week (1,208 total)
+Handed to you: *+2* this week (329 total)
 
-Reply rate: 17.3% of this week's texts
+Reply rate: 4.7% of this week's texts
 
 🎯 Qualified leads you made an offer on: *91 of 240* (38%, goal 90%)
 No offer yet: Vy Le Ton, Danielle Reed, Irene Lindsey, Nikki Hall, Bailey Braunecker, Jerome Vinson, Kristina Berezhna, Stewart Shankel and more
 
-Opted out: *+97* this week (1,310 total)
-First text failed: *+119* this week (1,406 total)
-Bot text blocked by carrier: *+24* this week (291 total)
+Opted out: *+29* this week (1,339 total)
+First text failed: *+34* this week (1,440 total)
+Bot text blocked by carrier: *+5* this week (296 total)

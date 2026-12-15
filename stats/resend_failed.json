@@ -4,8 +4,8 @@
  "eligible": 0,
  "skipped": {
   "dnd": 1236,
-  "tag agent-replied": 5758,
-  "tag opted-out": 1104,
+  "tag agent-replied": 5759,
+  "tag opted-out": 1106,
   "bad number (Error 30003 - Number)": 1,
   "tag dnd-skipped": 28,
   "no messages": 12,

@@ -1,20 +1,22 @@
 {
  "mode": "send",
- "tagged": 38924,
+ "tagged": 39910,
  "eligible": 0,
  "skipped": {
-  "dnd": 1236,
-  "tag agent-replied": 5759,
-  "tag opted-out": 1106,
-  "bad number (Error 30003 - Number)": 1,
-  "tag dnd-skipped": 28,
+  "they replied": 1446,
+  "dnd": 1277,
+  "tag opted-out": 1117,
+  "tag agent-replied": 5792,
+  "bad number (Error 30003 - Number)": 4,
+  "tag dnd-skipped": 30,
+  "bad number (Error 30007 - Messag)": 1,
   "no messages": 12,
-  "they replied": 1404,
   "tag not-qualified": 2,
   "tag hot-lead": 4
  },
  "errors": {
-  "Error 30003 - Number unreachable or out of service.": 1
+  "Error 30003 - Number unreachable or out of service.": 4,
+  "Error 30007 - Message blocked due to carrier policies. This often happens if content viola": 1
  },
  "sent": 0,
  "delivered": 0,

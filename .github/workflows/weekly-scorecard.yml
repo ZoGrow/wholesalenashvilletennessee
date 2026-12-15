@@ -17,7 +17,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # GitHub fires the Monday schedule hours late (e.g. Tue 5am CT on 2026-12-15), which posted a second
+      # scorecard. A scheduled run only goes on a Central Monday that has no snapshot yet.
+      - name: Only once, on Monday
+        id: gate
+        run: |
+          d=$(TZ=America/Chicago date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$(TZ=America/Chicago date +%u)" != 1 ] || grep -q "^$d," stats/scorecard.csv; }; then
+            echo "go=no" >> "$GITHUB_OUTPUT"; echo "Not Monday or already posted; skipping."
+          else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Count and post to Slack
+        if: steps.gate.outputs.go == 'yes'
         env:
           GHL_TOKEN: ${{ secrets.GHL_TOKEN }}
           GHL_LOCATION_ID: ${{ secrets.GHL_LOCATION_ID }}
@@ -26,6 +36,7 @@ jobs:
           PREVIEW: ${{ inputs.preview }}
         run: python scripts/weekly_scorecard.py
       - name: Save the snapshot to the repo
+        if: steps.gate.outputs.go == 'yes'
         run: |
           git config user.name "lead-pipeline"
           git config user.email "lead-pipeline@users.noreply.github.com"

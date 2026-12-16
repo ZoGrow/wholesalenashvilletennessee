@@ -108,7 +108,7 @@ const OFFER_CRON = "5 14-23 * * *"; // must match wrangler.toml
 // Zack's offer texts ("Offer on: ... Purchase Price: $46,500"). The bot itself never names a price.
 const OFFER_RE = /purchase price|offer on:|\b(my|our) offer\b.{0,40}\$\s?\d|\boffer(ing)? (of |is |at )?\$\s?\d|\$\s?\d[\d,.]*k?\s+(cash )?offer\b/i;
 const OFFER_CHECKS_PER_RUN = 12; // handed-off leads checked per hourly run (2 requests each)
-const OFFER_NUDGES_PER_RUN = 3;
+const OFFER_NUDGES_PER_RUN = 5;
 
 /** 2026-11-16: the Claude API key died Friday and nobody noticed until Monday. When a reply fails because a
  *  key or the account is broken, tell Zack in Slack, once an hour (only the sweep run in the first 3 minutes). */
@@ -215,12 +215,14 @@ async function answerMissed(env: Env): Promise<void> {
  *  said they'd talk to the seller / get back on a day (offer-wait-YYYY-MM-DD, set by offerResponseCheck) and then
  *  went quiet, follow up the day after, then on the same cadence. Any other reply, a counter, a yes or a no is
  *  Zack's turn. Each hourly run checks a slice of offered leads in rotation. */
-const OFFER_MAX_NUDGES = 6, OFFER_NUDGE_GAP_H = 72, OFFER_FOLLOW_DAYS = 45;
+// Zack 2026-12-15 "follow up with my deals more": every 2 days (was 3), up to 10 (was 6), 60 days (was 45),
+// and stalled deal talks (agent went quiet after we answered them, counters too) get nudged the same way.
+const OFFER_MAX_NUDGES = 10, OFFER_NUDGE_GAP_H = 48, OFFER_FOLLOW_DAYS = 60;
 const OFFER_WAIT_PREFIX = "offer-wait-";
 // Zack 2026-12-06: only offers sent from now on get the new follow-ups; older ones keep the old rule
 // (2 nudges at ~24h and +2 days, within 10 days), since some weren't good fits.
 const OFFER_NEW_RULE_FROM = "2026-12-06T22:00";
-const OFFER_DONE_TAGS = ["offer-accepted", "offer-declined", "offer-countered", "under-contract", "deal-closed"];
+const OFFER_DONE_TAGS = ["offer-accepted", "offer-declined", "under-contract", "deal-closed"];
 async function runOfferFollowUps(env: Env): Promise<void> {
   const hour = Number(new Date().toLocaleString("en-US", { timeZone: "America/Chicago", hour: "numeric", hour12: false }));
   if (hour < 9 || hour >= 18) return;
@@ -275,18 +277,23 @@ async function offerFollowUp(contact: any, env: Env): Promise<boolean> {
   }
   let lastIn = after.length - 1;
   while (lastIn >= 0 && after[lastIn].direction !== "inbound") lastIn--;
-  let waited = false;
-  if (lastIn >= 0) {
-    // They replied. Only follow up if they promised to get back by a day that has now passed.
+  let waited = false, stalled = false;
+  const lastIsTheirs = thread[thread.length - 1].direction === "inbound";
+  if (lastIn >= 0 && lastIsTheirs) {
+    // They texted last. Only follow up if they promised to get back by a day that has now passed;
+    // otherwise it's Zack's turn to answer them.
     const wait = tags.find((t) => t.startsWith(OFFER_WAIT_PREFIX))?.slice(OFFER_WAIT_PREFIX.length);
     if (!wait || centralDate(0) <= wait) return false;
     waited = true;
-  }
+  } else if (lastIn >= 0) {
+    stalled = true; // we answered them (a counter, a question) and they went quiet
+  } else if (tags.includes("offer-countered")) return false;
   const since = after.slice(lastIn + 1);
-  const nudges = since.filter((m) => m.direction === "outbound").length;
+  // When stalled, our own answer to them is the first text "since", so it doesn't count as a nudge.
+  const nudges = since.filter((m) => m.direction === "outbound").length - (stalled ? 1 : 0);
   if (nudges >= OFFER_MAX_NUDGES) return false;
   const quietFor = Date.now() - Date.parse(thread[thread.length - 1].at);
-  if (quietFor < (nudges === 0 ? 20 : OFFER_NUDGE_GAP_H) * 3600_000) return false;
+  if (quietFor < (nudges === 0 && !stalled ? 20 : OFFER_NUDGE_GAP_H) * 3600_000) return false;
   const first = (contact.firstName || "").trim().split(/\s+/)[0] || "there";
   const name = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
   const addr = (thread[i].body.match(/offer on:?\s*([^\n]+)/i)?.[1] || "").replace(/,?\s*[A-Z]{2}\s*\d{5}.*$/, "").trim();
@@ -300,7 +307,11 @@ async function offerFollowUp(contact: any, env: Env): Promise<boolean> {
     `Hi ${name}, still interested in ${it} if the seller is. Happy to work around their timing.`,
     `Hi ${name}, last check on ${it}. If it's not a fit right now, no worries. I'm still a buyer if anything changes.`,
   ];
-  const text = lines[Math.min(nudges, lines.length - 1)];
+  const middle = lines.slice(1, -1);
+  const text = stalled && nudges === 0 ? `Hi ${name}, following up on ${it}. Any update on your end?`
+    : nudges === 0 ? lines[0]
+    : nudges >= OFFER_MAX_NUDGES - 1 ? lines[lines.length - 1]
+    : middle[(nudges - 1) % middle.length];
   if (env.DRY_RUN === "true") {
     await ghl(env, `/contacts/${contact.id}/notes`, "POST", { body: `SMS bot (test mode, not sent) offer follow-up: ${text}` });
   } else await sendSms(contact.id, text, thread, contact, env);

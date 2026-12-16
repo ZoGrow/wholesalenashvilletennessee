@@ -443,6 +443,19 @@ class VerifyError(Exception):
 
 
 def sms_outcome(contact_id, location_id, h):
+    """sms_outcome with retries: GHL sometimes answers 401/403 for a moment (2026-12-16 stopped
+    a run after 880 enrolled though the token was fine minutes later), so only stop when it persists."""
+    for wait in (20, 60, 120, None):
+        try:
+            return _sms_outcome(contact_id, location_id, h)
+        except VerifyError:
+            if wait is None:
+                raise
+            print(f"GHL refused a conversation read; retrying in {wait}s")
+            time.sleep(wait)
+
+
+def _sms_outcome(contact_id, location_id, h):
     """Look at the contact's GHL conversation: "sent" if an outbound SMS went out,
     "failed" if one was attempted but failed/undelivered, "none" if nothing yet."""
     q = urllib.parse.urlencode({"locationId": location_id, "contactId": contact_id})

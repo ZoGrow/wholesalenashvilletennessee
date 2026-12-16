@@ -1,13 +1,23 @@
 {
- "date": "2026-11-28",
- "conversations_checked": 5193,
- "texts_sent": 80,
+ "date": "2026-12-16",
+ "conversations_checked": 834,
+ "texts_sent": 868,
  "status": {
-  "delivered": 80
+  "queued": 87,
+  "delivered": 704,
+  "undelivered": 8,
+  "failed": 61,
+  "sent": 8
  },
- "errors": {},
- "contacts_texted": 43,
- "contacts_reached": 43,
- "replies": 55,
- "contacts_replied": 13
+ "errors": {
+  "Error 30006 - Landline or non-mobile number. Cannot receive SMS.": 62,
+  "Error 30003 - Number unreachable or out of service.": 3,
+  "Error 30005 - The recipient's number is inactive or does not exist.": 2,
+  "Error 30008 - Message failed due to unknown error. Retry or check Twilio logs.": 1,
+  "Error 30007 - Message blocked due to carrier policies. This often happens if con": 1
+ },
+ "contacts_texted": 830,
+ "contacts_reached": 680,
+ "replies": 56,
+ "contacts_replied": 33
 }

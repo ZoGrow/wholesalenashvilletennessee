@@ -1577,7 +1577,7 @@ async function offerResponseCheck(contact: any, contactId: string, env: Env): Pr
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const res = await client.messages.create({
     model: MODEL, max_tokens: 300,
-    messages: [{ role: "user", content: `We texted a real estate agent this offer:\n${thread[i].body}\n\nWhat came after, oldest first:\n${after}\n\nBased on the agent's newest text, did the seller accept the offer, decline it, or counter with a different price? Anything else (thinking about it, will present it, questions, no clear answer) is "other". Today is ${centralDate(0)} (${new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", weekday: "long" })}). If the status is "other" and the agent said they'll present it, talk to the seller, or get back to us, set "check_back" to the date they said (YYYY-MM-DD; "tomorrow", "Monday" etc. resolved from today); if they gave no day, use 2 business days from today. Otherwise "check_back" is empty. Reply with only JSON like {"status":"accepted|declined|countered|other","counter":"$X or empty","check_back":"YYYY-MM-DD or empty","summary":"one short sentence"}` }],
+    messages: [{ role: "user", content: `We texted a real estate agent this offer:\n${thread[i].body}\n\nWhat came after, oldest first:\n${after}\n\nBased on the agent's newest text, did the seller accept the offer, decline it, or counter with a different price? A "no", "too low", "seller won't do that", "not interested" or any pushback without a real counter price is "declined" (Zack 2026-12-15). Only an actual price or terms from the seller is "countered". Anything else (thinking about it, will present it, questions, no clear answer) is "other". Today is ${centralDate(0)} (${new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", weekday: "long" })}). If the status is "other" and the agent said they'll present it, talk to the seller, or get back to us, set "check_back" to the date they said (YYYY-MM-DD; "tomorrow", "Monday" etc. resolved from today); if they gave no day, use 2 business days from today. Otherwise "check_back" is empty. Reply with only JSON like {"status":"accepted|declined|countered|other","counter":"$X or empty","check_back":"YYYY-MM-DD or empty","summary":"one short sentence"}` }],
   });
   const text = res.content.map((b) => (b.type === "text" ? b.text : "")).join("");
   const out = JSON.parse(text.match(/\{[\s\S]*\}/)?.[0] ?? "{}");
@@ -1586,6 +1586,8 @@ async function offerResponseCheck(contact: any, contactId: string, env: Env): Pr
   const checkBack = /^\d{4}-\d{2}-\d{2}$/.test(out.check_back || "") ? out.check_back : "";
   if (waits.length && !waits.includes(OFFER_WAIT_PREFIX + checkBack)) await ghl(env, `/contacts/${contactId}/tags`, "DELETE", { tags: waits });
   if (checkBack && !waits.includes(OFFER_WAIT_PREFIX + checkBack)) await ghl(env, `/contacts/${contactId}/tags`, "POST", { tags: [OFFER_WAIT_PREFIX + checkBack] });
+  // Zack 2026-12-15: a "counter" with no real number isn't a counter; treat it as declined (no follow-ups).
+  if (out.status === "countered" && !/\d/.test(out.counter || "")) out.status = "declined";
   if (!["accepted", "declined", "countered"].includes(out.status)) return;
 
   const address = (thread[i].body.match(/offer on:?\s*([^\n]+)/i)?.[1] || "").trim();

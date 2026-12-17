@@ -3,7 +3,7 @@
  "tagged": 40857,
  "eligible": 0,
  "skipped": {
-  "tag agent-replied": 5993,
+  "tag agent-replied": 5997,
   "dnd": 1342,
   "bad number (Error 30008 - Messag)": 2,
   "tag opted-out": 1159,
@@ -11,7 +11,7 @@
   "tag dnd-skipped": 33,
   "bad number (Error 30007 - Messag)": 1,
   "no messages": 12,
-  "they replied": 1474,
+  "they replied": 1471,
   "tag not-qualified": 2,
   "tag hot-lead": 4
  },

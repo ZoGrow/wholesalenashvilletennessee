@@ -1,206 +1,223 @@
 {
  "matches": [
   {
-   "id": "kNS0cq",
-   "name": "jennifer carroll-medrano",
-   "city": "Lawton",
-   "state": "OK",
+   "id": "jfSdaw",
+   "name": "lance williams",
+   "city": "Tampa",
+   "state": "FL",
    "tags": [
     "apify-daily-lead",
     "agent-replied",
+    "warm-lead",
     "hot-lead",
-    "qualified-lead",
-    "bot-seen-1796232978578"
+    "not-qualified"
    ],
    "dnd": null,
    "dndSettings": null,
    "messages": [
     {
-     "altId": "SM1b6d6e33fee199ed3d10fc07d01d2b73",
+     "altId": "SMf590dc0c7dcf045b3450cc9ac41fe149",
      "attachments": [],
-     "body": "What do you think of this home? https://www.zillow.com/homedetails/1104-NW-52nd-Cir-Lawton-OK-73505/49471564_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare",
+     "body": "This is detective Thompson with the Tampa police department. We are monitoring calls to this phone as this has become a homicide investigation into the death of Mr Williams.  I have left two messages on the number dialed to this phone. We can expect a call back or we will need to initiate the gathering of further intelligence.",
      "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:36:18.653Z",
-     "dateUpdated": "2026-12-02T17:36:18.653Z",
+     "dateAdded": "2026-12-18T18:30:49.018Z",
+     "dateUpdated": "2026-12-18T18:30:49.018Z",
      "direction": "inbound",
-     "from": "+15805831840",
-     "id": "F1jVsZRmiX7UuaOdI0iq",
+     "from": "+18136105401",
+     "id": "M3BmOUFHDY8fsbnAsuXU",
      "messageType": "TYPE_SMS",
+     "source": "app",
      "status": "delivered",
      "to": "+18323451435",
      "type": 2
     },
     {
-     "altId": "SMb5ed7943f9e56b4a284b9bf89da57307",
+     "altId": "CA242e180bcfee2b9bf956f2401f26aa0b",
+     "dateAdded": "2026-12-18T18:27:06.645Z",
+     "dateUpdated": "2026-12-18T18:28:14.112Z",
+     "direction": "inbound",
+     "from": "+18136105401",
+     "id": "CbtJvb5Yoq9gB1xzyiwr",
+     "messageType": "TYPE_CALL",
+     "meta": {
+      "call": {
+       "duration": 64,
+       "status": "voicemail"
+      }
+     },
+     "source": "app",
+     "status": "voicemail",
+     "to": "+18323451435",
+     "type": 1,
+     "userId": "igZ4OBnjAI86UmGLD7HQ"
+    },
+    {
+     "altId": "CA88881849183cf2e98d4aabf6e6968ff6",
+     "dateAdded": "2026-12-18T18:12:00.854Z",
+     "dateUpdated": "2026-12-18T18:13:16.711Z",
+     "direction": "inbound",
+     "from": "+18136105401",
+     "id": "KvrVKckJ5AOItSIsJbDI",
+     "messageType": "TYPE_CALL",
+     "meta": {
+      "call": {
+       "duration": 72,
+       "status": "voicemail"
+      }
+     },
+     "source": "app",
+     "status": "voicemail",
+     "to": "+18323451435",
+     "type": 1,
+     "userId": "igZ4OBnjAI86UmGLD7HQ"
+    },
+    {
+     "altId": "SM5a152a887aac69e086f0f2ebeb1c3ba4",
      "attachments": [],
-     "body": "Thanks Jennifer, that helps. I'm running the numbers on 1104 NW 52nd now and I'll get back to you with an offer. Any pics you can text me, inside and out?",
+     "body": "Sorry to hear that, Lance. Is there a house involved with his estate that the family is looking to sell? If so, what's the address?",
      "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:32:41.660Z",
-     "dateUpdated": "2026-12-02T17:32:47.187Z",
+     "dateAdded": "2026-12-18T18:09:19.712Z",
+     "dateUpdated": "2026-12-18T18:09:24.419Z",
      "direction": "outbound",
      "from": "+18323451435",
-     "id": "KJKQu4X7nnI9wadvFtM5",
+     "id": "F7Vvz1AMP8hemUSCdk3n",
      "messageType": "TYPE_SMS",
      "source": "app",
      "status": "delivered",
-     "to": "+15805831840",
+     "to": "+18136105401",
      "type": 2,
      "userId": "igZ4OBnjAI86UmGLD7HQ"
     },
     {
-     "altId": "SM61475dcb45b7d25146e2b1f4bbd8c5a5",
+     "altId": "SMa4d66ec93d359fb7d45c135b57a5c416",
      "attachments": [],
-     "body": "1104 NW 52nd has had some renovation- rented at $950; 1115 NW 52nd needs interior updates rented at $780; 907 NE Tortoise need exterior and interior work, rented at $800 month, long term tenant.",
+     "body": "Mr williams passed away a few weeks ago.",
      "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:24:17.632Z",
-     "dateUpdated": "2026-12-02T17:24:17.632Z",
+     "dateAdded": "2026-12-18T18:08:59.427Z",
+     "dateUpdated": "2026-12-18T18:08:59.427Z",
      "direction": "inbound",
-     "from": "+15805831840",
-     "id": "P2yr4RB1lcAh1UBtKqjl",
-     "messageType": "TYPE_SMS",
-     "status": "delivered",
-     "to": "+18323451435",
-     "type": 2
-    },
-    {
-     "altId": "SMd24240b45d9596223479134928e5fa2a",
-     "attachments": [],
-     "body": "Thanks Jennifer, that helps. Are the tenants on leases, and what shape are the three in? Roof, HVAC, anything major you know of. Photos texted here would help too.",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:22:15.325Z",
-     "dateUpdated": "2026-12-02T17:22:21.068Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "mx4OSfIS1vo2q5zP2ipC",
+     "from": "+18136105401",
+     "id": "tvQRphCo4nwaqvoJKLkD",
      "messageType": "TYPE_SMS",
      "source": "app",
      "status": "delivered",
-     "to": "+15805831840",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SMdefb37bdfcb23de0f40029841260f92d",
-     "attachments": [],
-     "body": "Directly with the owner. They are all rented and he  was just holding for the right offer.",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:16:48.892Z",
-     "dateUpdated": "2026-12-02T17:16:48.892Z",
-     "direction": "inbound",
-     "from": "+15805831840",
-     "id": "2vcGesDsxmeF243itulP",
-     "messageType": "TYPE_SMS",
-     "status": "delivered",
      "to": "+18323451435",
      "type": 2
     },
     {
-     "altId": "SMd2df681a60ba13645b48a69054782725",
+     "altId": "SMac0bc0c74fe6da13cb3830aef129f7f4",
      "attachments": [],
-     "body": "Thanks Jennifer, appreciate the addresses. Are you working directly with the owner on these, or is someone else under contract on them?",
+     "body": "Hey Lance, my name is Zack. I am in an investor here in Tampa looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
      "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:15:32.742Z",
-     "dateUpdated": "2026-12-02T17:15:37.560Z",
+     "dateAdded": "2026-12-18T18:07:17.073Z",
+     "dateUpdated": "2026-12-18T18:08:26.122Z",
      "direction": "outbound",
      "from": "+18323451435",
-     "id": "k5u3T1b8GlBH03G06xBY",
-     "messageType": "TYPE_SMS",
-     "source": "app",
-     "status": "delivered",
-     "to": "+15805831840",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SM881fa32ed0b71ace18b4501ee1b27f88",
-     "attachments": [],
-     "body": "Not in the MLS!",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:11:21.430Z",
-     "dateUpdated": "2026-12-02T17:11:21.430Z",
-     "direction": "inbound",
-     "from": "+15805831840",
-     "id": "aLTAdmz7Nwp9e0KHdHzI",
-     "messageType": "TYPE_SMS",
-     "status": "delivered",
-     "to": "+18323451435",
-     "type": 2
-    },
-    {
-     "altId": "SM5571a43c69c1c676a0af60b4abcd1d56",
-     "attachments": [],
-     "body": "This is an investor selling them separately or together. I have 1104 NW 52nd at $82k; 1115 NW 52 at $54k and 907 NE Tortoise at $59k. Pretty close to what he wants.",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:11:10.392Z",
-     "dateUpdated": "2026-12-02T17:11:10.392Z",
-     "direction": "inbound",
-     "from": "+15805831840",
-     "id": "RwLAKQ5Pft00LqFAai0D",
-     "messageType": "TYPE_SMS",
-     "status": "delivered",
-     "to": "+18323451435",
-     "type": 2
-    },
-    {
-     "altId": "SM77434b2be60977dbec99ca2442d0b12f",
-     "attachments": [],
-     "body": "Thanks Jennifer. Are those 3 townhomes listed on the MLS right now, or off-market? If you can text the addresses, I'll take a look.",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:11:08.754Z",
-     "dateUpdated": "2026-12-02T17:11:14.163Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "JKiV4n2uX2qHHhRlT9EX",
-     "messageType": "TYPE_SMS",
-     "source": "app",
-     "status": "delivered",
-     "to": "+15805831840",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SM2d7d5615e8148f2aea4f001dab17c238",
-     "attachments": [],
-     "body": "Hi Zack! My office has a few left over from the season. Only 3 townhomes though. The owner was set on price but here is what we have.",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:10:48.385Z",
-     "dateUpdated": "2026-12-02T17:10:48.385Z",
-     "direction": "inbound",
-     "from": "+15805831840",
-     "id": "YYYt58BTlXPvvBJOzwZj",
-     "messageType": "TYPE_SMS",
-     "status": "delivered",
-     "to": "+18323451435",
-     "type": 2
-    },
-    {
-     "altId": "SMa66b2642f967191f6ffcacea9bea8e3a",
-     "attachments": [],
-     "body": "Hey Jennifer, my name is Zack. I am in an investor here in Lawton looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-02T17:05:51.701Z",
-     "dateUpdated": "2026-12-02T17:06:30.398Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "2TMOF4294z4emjNwoL2j",
+     "id": "ozPrLEfn4ELYhKBhPANt",
      "messageType": "TYPE_SMS",
      "source": "workflow",
      "status": "delivered",
-     "to": "+15805831840",
+     "to": "+18136105401",
      "type": 2,
      "userId": "igZ4OBnjAI86UmGLD7HQ"
     }
    ],
    "notes": [
     {
-     "at": "2026-12-02T17:32:48.377Z",
-     "body": "\ud83c\udfe0 New qualified lead\n1104 NW 52nd St, Lawton, OK 73505\n\ud83d\udd17 <https://www.zillow.com/homedetails/1104-NW-52nd-St-Lawton-OK-73505/49464279zpid/|Click here to view on Zillow>\n\n\ud83d\udcb0 Asking: $82,000\n\ud83d\udcca Zestimate: $195,000 (asking is 42%)\n\ud83d\udccd Status: Off-market\n\n\ud83d\udd27 Condition: Some renovation done (baths remodeled per old listing); photos pending\n\ud83c\udfe1 Property: 3/2, 1700 sqft \u00b7 built 1972 \u00b7 Tenant-occupied, $950/mo\n\n\ud83d\ude4b Seller: Investor owner holding, now selling; agent works directly with owner\n\u23f1\ufe0f Timeline: unknown\n\n\ud83e\uddee Deal calculator\nARV: $195,000 (Zestimate (comps came in lower))\nComps: 5212 NW Liberty Ave, sold $157,500, 1500 sqft, $105/sqft, distance unknown; own last sale $178,000. Comps thin, rough estimate\nRepairs: $25,500 (light, $15/sqft \u00d7 1,700 sqft)\nBuyer pays: $111,000 (70% of ARV minus repairs)\nYour fee: $10,000 \u00b7 EMD $1,000 (1% of offer, $1,000 minimum)\nMax offer: $100,000\n\u2705 Asking $82,000 is under your max. Fee at asking: $28,000\n<https://claude.ai/artifact/N7qkPw3VY59ugckT9AhMvV|Adjust in the calculator>\n\n\ud83e\udd1d Pitch to the agent\nOpen at: $100,000\nWhat to say: Since it's tenant-occupied and I'd take it as-is with no repairs or inspections, I can do $100,000 cash and close in about 2 weeks. The owner gets a clean sale with no showings.\n\n\ud83d\udc64 Agent: Jennifer Carroll-medrano \u00b7 NEW ROOTS REALTY, LLC \u00b7 +15805831840\n\n\u2705 Why it qualifies: 1104 NW 52nd: off-market SFR, tenant at $950, asking $82k, 42% of Zestimate. Other two: 1115 NW 52nd Cir is a townhouse asking $54k vs $66.3k Zestimate (81%), needs interior updates, rented $780. 907 NE Tortoise is listed as multifamily on Zillow with no Zestimate, needs interior and exterior work, rented $800 long-term tenant.\n\n<https://app.gohighlevel.com/v2/location/nvnsI7VgLrDYA5JeQ945/contacts/detail/5EndVI5H0uRhRJkNS0cq|Open in GHL>\n\n\ud83e\udd16 Auto-offer: $82,000 goes to the agent in about an hour. Reply no in this thread to stop it, or reply a number to send that instead."
+     "at": "2026-12-18T18:31:09.488Z",
+     "body": "SMS bot handoff: NOT QUALIFIED. The sender says they are Detective Thompson of Tampa PD and that this is a homicide investigation into the death of a Mr Williams. They are monitoring calls to this number. This is not a real property lead and may be a prank or a real police matter. No address was given. Zack should review the thread and decide whether to respond. The bot did not reply."
     },
     {
-     "at": "2026-12-02T17:32:48.225Z",
-     "body": "SMS bot handoff: QUALIFIED: 1104 NW 52nd St, Lawton. Zestimate $195k, asking $82k (42%), off-market, 3/2 1700 sqft, 1972, tenant at $950, some renovation, photos pending. Owner is an investor selling directly via agent. Other two: 1115 NW 52nd Cir asking $54k on $66.3k Zestimate (81%, over the bar); 907 NE Tortoise is multifamily on Zillow with no Zestimate (pass)."
+     "at": "2026-12-18T18:09:26.275Z",
+     "body": "SMS bot, possible future deal: Agent said Mr. Williams passed away a few weeks ago; possible estate/probate house, no address yet."
     }
    ]
+  },
+  {
+   "id": "OpwIgl",
+   "name": "lance williams",
+   "city": "Florida",
+   "state": null,
+   "tags": [
+    "lucia"
+   ],
+   "dnd": null,
+   "dndSettings": null,
+   "messages": [
+    {
+     "activity": {
+      "data": {
+       "id": "J8xcCimpg6Zgf85VsV6i",
+       "name": "Lance Williams",
+       "pipeline": "Text Outbound",
+       "stage": {
+        "newStageName": "Started"
+       },
+       "status": "open"
+      },
+      "title": "Opportunity created",
+      "type": "opportunity_created"
+     },
+     "body": "Opportunity created",
+     "dateAdded": "2024-05-31T23:44:27.784Z",
+     "dateUpdated": "2024-05-31T23:44:27.802Z",
+     "direction": "outbound",
+     "from": "Lucia - Outreach 1",
+     "id": "UGMYLWmADvFsh6q96Dzt",
+     "messageType": "TYPE_ACTIVITY_OPPORTUNITY",
+     "source": "app",
+     "to": "+17867516971",
+     "type": 28
+    },
+    {
+     "altId": "SM04b351312988c642115102a211ee7c9d",
+     "attachments": [],
+     "body": "Hey, are we still here?",
+     "contentType": "text/plain",
+     "dateAdded": "2024-05-31T16:20:34.000Z",
+     "dateUpdated": "2024-05-31T16:20:35.834Z",
+     "direction": "outbound",
+     "from": "+18323451435",
+     "id": "nOfAmnKL0ZDnQ9nlMPsL",
+     "messageType": "TYPE_SMS",
+     "source": "workflow",
+     "status": "delivered",
+     "to": "+17867516971",
+     "type": 2,
+     "userId": "hvWkhA5JpZ4m0snh7MYy"
+    },
+    {
+     "altId": "SMbcaea7a21047a7cfb1c1947af250c311",
+     "attachments": [],
+     "body": "Hey Lance, I was just was wondering if you are an agent that serves residential sales in the Florida area?",
+     "contentType": "text/plain",
+     "dateAdded": "2024-05-31T14:20:32.000Z",
+     "dateUpdated": "2024-05-31T14:20:35.114Z",
+     "direction": "outbound",
+     "from": "+18323451435",
+     "id": "lTaU8GAOGSuYbU0hlR7I",
+     "messageType": "TYPE_SMS",
+     "source": "workflow",
+     "status": "delivered",
+     "to": "+17867516971",
+     "type": 2,
+     "userId": "hvWkhA5JpZ4m0snh7MYy"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "5wYDuI",
+   "name": "at home with lance williams",
+   "city": "Tampa",
+   "state": "FL",
+   "tags": [
+    "lucia"
+   ],
+   "dnd": null,
+   "dndSettings": null,
+   "messages": [],
+   "notes": []
   }
  ]
 }

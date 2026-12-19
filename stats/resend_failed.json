@@ -1,22 +1,22 @@
 {
  "mode": "send",
- "tagged": 42055,
+ "tagged": 42332,
  "eligible": 0,
  "skipped": {
-  "dnd": 1434,
-  "they replied": 1501,
-  "bad number (Error 30003 - Number)": 10,
-  "tag agent-replied": 6071,
-  "tag opted-out": 1192,
-  "bad number (Error 30008 - Messag)": 4,
+  "tag agent-replied": 6134,
+  "tag opted-out": 1214,
+  "dnd": 1440,
+  "bad number (Error 30003 - Number)": 6,
+  "bad number (Error 30008 - Messag)": 3,
   "tag dnd-skipped": 36,
   "no messages": 12,
+  "they replied": 1508,
   "tag not-qualified": 2,
   "tag hot-lead": 4
  },
  "errors": {
-  "Error 30003 - Number unreachable or out of service.": 10,
-  "Error 30008 - Message failed due to unknown error. Retry or check Twilio logs.": 4
+  "Error 30003 - Number unreachable or out of service.": 6,
+  "Error 30008 - Message failed due to unknown error. Retry or check Twilio logs.": 3
  },
  "sent": 0,
  "delivered": 0,

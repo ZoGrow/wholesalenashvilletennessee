@@ -5,10 +5,12 @@ const SIGNATURE_URL = "https://nashville-sms-bot.holy-resonance-dc00.workers.dev
 // When the lead is ready for a human (or asks for one), it tags them and goes quiet.
 import Anthropic from "@anthropic-ai/sdk";
 import { SYSTEM_PROMPT } from "./prompt";
+import { BIG_CITIES } from "./cities";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
   AUTO_OFFERS?: string; // "on": send the opening offer by itself ~1 hour after a qualified card (Zack 2026-11-29)
+  RURAL_MILES?: string; // "too rural" = farther than this from any 50k+ city (Zack 2026-12-19; default 25)
   OFF_DAYS?: string; // comma/space separated Central dates (YYYY-MM-DD) with no outbound check-ins or follow-ups
   SLACK_BOT_NAME?: string;
   SLACK_WEBHOOK_URL?: string; // optional: qualified leads are posted to this Slack channel
@@ -477,8 +479,26 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
           decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's an older build, but if you have anything off-market built after 1950, I'd love to see it.";
       }
     }
+    // Zack 2026-12-19: "we need to avoid deals that are too rural". Too far from any city of 50k+ people = pass.
+    let point: { lat: number; lon: number } | null = null;
+    if (decision.deal === "qualified") point = await housePoint(decision.lead?.address || "", env, zhouse).catch((e) => { console.error("housePoint", e); return null; });
+    if (decision.deal === "qualified" && point) {
+      const near = nearestBigCity(point.lat, point.lon), limit = Number(env.RURAL_MILES || "25");
+      if (near.miles > limit) {
+        console.log("too rural, passing", contactId, decision.lead?.address, near);
+        decision.deal = "not_qualified";
+        decision.handoff = false;
+        decision.note = `Too rural (${Math.round(near.miles)} mi from ${near.name}, the closest city of 50k+), Zack passes on those. ${decision.note || ""}`;
+        if (PROMISED_NUMBERS.test(decision.reply || "") || /\b(numbers|offer)\b/i.test(decision.reply || ""))
+          decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's a bit too far out for my buyers, but if you have anything off-market closer to town, I'd love to see it.";
+      }
+    }
     if (decision.deal === "qualified") {
-      const road = await busyRoad(decision.lead?.address || "", env, zhouse).catch((e) => { console.error("busyRoad", e); return null; });
+      // Zack 2026-12-19 (main-road leads still got through): when the map can't be read, the card still goes
+      // but says so, and the offer is NOT auto-sent, so a busy-road house never gets an offer on its own.
+      const lead0: any = decision.lead;
+      const road = await (point ? busyRoad(decision.lead?.address || "", env, zhouse, point) : Promise.reject(new Error("no map point")))
+        .catch((e) => { console.error("busyRoad", e); if (lead0) lead0.map_unchecked = "1"; return null; });
       if (road) {
         console.log("house sits on a busy road, passing", contactId, decision.lead?.address, road);
         decision.deal = "not_qualified";
@@ -681,8 +701,19 @@ async function ensureZestimate(decision: Decision, contactId: string, env: Env):
  *  the house: motorway/trunk/primary/secondary within BUSY_ROAD_METERS of the point. Returns the road's name
  *  when it's on one, "" when it's not, and throws when a lookup fails (the caller then lets the lead through). */
 const BUSY_ROAD_METERS = 45;
-async function busyRoad(address: string, env: Env, zhouse?: any): Promise<string> {
-  if (!address) return "";
+function nearestBigCity(lat: number, lon: number): { name: string; miles: number } {
+  let best = { name: "", miles: 1e9 };
+  for (const [name, la, lo] of BIG_CITIES) {
+    const p = Math.PI / 180, a = Math.sin((la - lat) * p / 2) ** 2 + Math.cos(lat * p) * Math.cos(la * p) * Math.sin((lo - lon) * p / 2) ** 2;
+    const miles = 2 * 3958.8 * Math.asin(Math.sqrt(a));
+    if (miles < best.miles) best = { name, miles };
+  }
+  return best;
+}
+
+/** The house's spot on the map: Zillow's point (on the house), else the Census geocoder (along the street). */
+async function housePoint(address: string, env: Env, zhouse?: any): Promise<{ lat: number; lon: number } | null> {
+  if (!address) return null;
   const UA = { "User-Agent": "wholesale-lead-bot/1.0" };
   // Zillow's point sits on the house; the Census geocoder only interpolates along the street (it put
   // 1117 Standish St, Floresville 100+ m from the corner), so it's only the fallback.
@@ -697,11 +728,28 @@ async function busyRoad(address: string, env: Env, zhouse?: any): Promise<string
     if (!m) throw new Error("no geocode");
     lat = m.coordinates.y; lon = m.coordinates.x;
   }
+  return { lat: lat!, lon: lon! };
+}
+
+/** The street the address is on, for matching map road names ("713 Moseley Rd" -> "moseley"). */
+function streetKey(address: string): string {
+  const street = (address.split(",")[0] || "").toLowerCase().replace(/^\s*\d+[a-z]?\s+/, "").replace(/\./g, "");
+  const words = street.split(/\s+/).filter((w) => !/^(n|s|e|w|ne|nw|se|sw|north|south|east|west|rd|road|st|street|dr|drive|ave|avenue|ln|lane|ct|court|blvd|boulevard|hwy|highway|pkwy|parkway|cir|circle|pl|place|way|ter|terrace|trl|trail|loop|cv|cove)$/.test(w));
+  return words.join(" ");
+}
+
+async function busyRoad(address: string, env: Env, zhouse?: any, point?: { lat: number; lon: number } | null): Promise<string> {
+  if (!address) return "";
+  const UA = { "User-Agent": "wholesale-lead-bot/1.0" };
+  const pt = point ?? await housePoint(address, env, zhouse);
+  if (!pt) throw new Error("no map point");
+  const lat = pt.lat, lon = pt.lon;
   // Zack 2026-12-03 (5297 Doc Bailey Rd, Cross Lanes WV, set back 53 m on a county road mapped "tertiary"):
   // a tertiary road counts too when it's the road the house sits on (the nearest road, within 70 m).
-  const q = `[out:json][timeout:20];way(around:70,${lat},${lon})["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street)$"];out tags geom;`;
+  const q = `[out:json][timeout:20];way(around:150,${lat},${lon})["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street)$"];out tags geom;`;
   let data: any = null;
-  for (const url of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+  for (const url of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]) { // flaky mirrors: second pass
     try {
       const r = await fetch(url, { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(25000) });
       if (r.ok) { data = await r.json(); break; }
@@ -720,8 +768,13 @@ async function busyRoad(address: string, env: Env, zhouse?: any): Promise<string
     return best;
   };
   const roads = (data.elements ?? []).map((w: any) => ({ w, m: dist(w.geometry), cls: String(w.tags?.highway || "") })).sort((a: any, b: any) => a.m - b.m);
+  // Zack 2026-12-19 (713 Moseley Rd = NY 250, 1618 E 42nd St = TX 191 got through): the house's own street
+  // counts when it is a main road, even on a deep lot where the house sits far back from it.
+  const key = streetKey(address);
+  const own = (r: any) => !!key && [r.w.tags?.name, r.w.tags?.ref].some((n: string) => n && streetKey(`1 ${n}`) === key);
   const hit = roads.find((r: any) => /^(motorway|trunk|primary|secondary)$/.test(r.cls) && r.m <= BUSY_ROAD_METERS)
-    ?? (roads[0]?.cls === "tertiary" ? roads[0] : undefined);
+    ?? roads.find((r: any) => /^(motorway|trunk|primary|secondary|tertiary)$/.test(r.cls) && own(r))
+    ?? (roads[0]?.cls === "tertiary" && roads[0].m <= 70 ? roads[0] : undefined);
   return hit ? [hit.w.tags?.name, hit.w.tags?.ref].filter(Boolean).join(" / ") || "a main road" : "";
 }
 
@@ -838,6 +891,7 @@ function autoOffer(lead: Lead, env: Env): { price: number; why: string } {
   return { price: asking && asking < open ? asking : open, why: "" };
 }
 function autoOfferLine(lead: Lead, env: Env): string {
+  if ((lead as any)?.map_unchecked) return (env.AUTO_OFFERS || "") === "on" ? "🙋 *Not auto-sending:* couldn't check the map for a busy road. Check the street, then reply *yes* or a number in this thread to send an offer." : "";
   const a = autoOffer(lead, env);
   if (!a.price) return (env.AUTO_OFFERS || "") === "on" ? `🙋 *Not auto-sending:* ${a.why}. Reply *yes* or a number in this thread to send an offer.` : "";
   return `🤖 *Auto-offer:* *${usd(a.price)}* goes to the agent in about an hour. Reply *no* in this thread to stop it, or reply a number to send that instead.`;

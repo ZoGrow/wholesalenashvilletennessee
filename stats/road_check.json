@@ -1,45 +1,53 @@
 [
  {
-  "address": "4525 Hogan Dr, Corpus Christi, TX 78413",
-  "matched": "4525 HOGAN DR, CORPUS CHRISTI, TX, 78413",
-  "lat": 27.691240493826,
-  "lon": -97.40619994085,
+  "address": "4 Vista Bella, Belen, NM 87002",
+  "matched": "4 VIS BELLA, BELEN, NM, 87002",
+  "lat": 34.569626437466,
+  "lon": -106.748912072365,
+  "subdivision": {
+   "streets": 6,
+   "names": [
+    "Benavidez Road",
+    "Emerald Lane",
+    "Peace Lane",
+    "Pepper Lane",
+    "Ricardo Road",
+    "Vista Bella"
+   ]
+  },
   "roads": [
    {
-    "name": "Hogan Street",
+    "name": "Vista Bella",
     "ref": null,
     "class": "residential",
     "lanes": null,
     "maxspeed": null,
-    "m": 6
+    "m": 5
    },
    {
-    "name": "Snead Drive",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
+    "name": "Highway 304",
+    "ref": "NM 304",
+    "class": "secondary",
+    "lanes": "2",
     "maxspeed": null,
-    "m": 71
+    "m": 8
    },
    {
-    "name": "Coody Lane",
+    "name": "Benavidez Road",
     "ref": null,
     "class": "residential",
     "lanes": null,
     "maxspeed": null,
-    "m": 93
+    "m": 96
    }
   ]
- },
- {
-  "address": "4223 W 23rd St, Little Rock, AR 72204",
-  "error": "overpass failed"
  },
  {
   "address": "2018 Dallas Lake Rd, Soddy Daisy, TN 37379",
   "matched": "2018 DALLAS LAKE RD, SODDY DAISY, TN, 37379",
   "lat": 35.210294147115,
   "lon": -85.143612601903,
+  "subdivision": null,
   "roads": [
    {
     "name": "Dallas Lake Road",
@@ -68,61 +76,25 @@
   ]
  },
  {
-  "address": "1205 San Hsi Dr, Chattanooga, TN 37412",
-  "matched": "1205 SAN HSI DR, CHATTANOOGA, TN, 37412",
-  "lat": 34.994605585035,
-  "lon": -85.218868455953,
+  "address": "6721 Benefield Ave, Odessa, TX 79762",
+  "matched": "6721 BENEFIELD AVE, ODESSA, TX, 79762",
+  "lat": 31.910513172286,
+  "lon": -102.38422165832,
+  "subdivision": {
+   "streets": 7,
+   "names": [
+    "Alderfer Avenue",
+    "Benefield Avenue",
+    "East 67th Street",
+    "East 68th Street",
+    "Fort Worth Avenue",
+    "Kermit Avenue",
+    "Stevenson Avenue"
+   ]
+  },
   "roads": [
    {
-    "name": "San Hsi Drive",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 7
-   },
-   {
-    "name": "Welworth Avenue",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 12
-   },
-   {
-    "name": "Spring Creek Road",
-    "ref": null,
-    "class": "tertiary",
-    "lanes": "2",
-    "maxspeed": null,
-    "m": 42
-   },
-   {
-    "name": "Sewanee Drive",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 91
-   },
-   {
-    "name": "Wentworth Avenue",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 103
-   }
-  ]
- },
- {
-  "address": "4378 Aldergate Dr, Decatur, GA 30035",
-  "matched": "4378 ALDERGATE DR, DECATUR, GA, 30035",
-  "lat": 33.727527602487,
-  "lon": -84.210659402965,
-  "roads": [
-   {
-    "name": "Aldergate Drive",
+    "name": "Benefield Avenue",
     "ref": null,
     "class": "residential",
     "lanes": null,
@@ -130,20 +102,65 @@
     "m": 6
    },
    {
-    "name": "Wesjay Lane",
+    "name": "East 68th Street",
     "ref": null,
     "class": "residential",
     "lanes": null,
     "maxspeed": null,
-    "m": 84
+    "m": 52
    },
    {
-    "name": "Cross Lane",
+    "name": "Alderfer Avenue",
     "ref": null,
     "class": "residential",
     "lanes": null,
     "maxspeed": null,
-    "m": 116
+    "m": 108
+   },
+   {
+    "name": "North Dixie Boulevard",
+    "ref": null,
+    "class": "secondary",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 112
+   }
+  ]
+ },
+ {
+  "address": "4841 W Paseo de las Colinas, Tucson, AZ 85745",
+  "matched": "4841 W PSO DE LAS COLINAS, TUCSON, AZ, 85745",
+  "lat": 32.288154843599,
+  "lon": -111.067911653455,
+  "subdivision": {
+   "streets": 8,
+   "names": [
+    "North Paseo Rancho",
+    "North Paseo de Los Rancheros",
+    "North Paseo del Sueno",
+    "North Placita de Las Colinas",
+    "West Paseo de Las Colinas",
+    "West Placita Sueno",
+    "West Placita del Quetzal",
+    "West Verada del Venado"
+   ]
+  },
+  "roads": [
+   {
+    "name": "West Paseo de Las Colinas",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 8
+   },
+   {
+    "name": "North Placita de Las Colinas",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 104
    }
   ]
  },
@@ -152,6 +169,20 @@
   "matched": "713 MOSELEY RD, FAIRPORT, NY, 14450",
   "lat": 43.066613713034,
   "lon": -77.442463013105,
+  "subdivision": {
+   "streets": 9,
+   "names": [
+    "Boxwood Lane",
+    "Cannock Drive",
+    "Courtney Drive",
+    "Crow Hill Drive",
+    "Glenmose Road",
+    "Hammocks Drive",
+    "Waterworks Lane",
+    "Wedmore Road",
+    "Wellington Circle"
+   ]
+  },
   "roads": [
    {
     "name": "Moseley Road",
@@ -212,10 +243,141 @@
   ]
  },
  {
+  "address": "5297 Doc Bailey Rd, Cross Lanes, WV 25313",
+  "matched": "5297 DOC BAILEY RD, CROSS LANES, WV, 25313",
+  "lat": 38.440767082329,
+  "lon": -81.769824060229,
+  "subdivision": null,
+  "roads": [
+   {
+    "name": "Bailey Road",
+    "ref": "CR 10",
+    "class": "tertiary",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 7
+   },
+   {
+    "name": "April Circle",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 93
+   }
+  ]
+ },
+ {
+  "address": "1117 Standish St, Floresville, TX 78114",
+  "matched": "1117 STANDISH ST, FLORESVILLE, TX, 78114",
+  "lat": 29.13961873942,
+  "lon": -98.164355136955,
+  "subdivision": {
+   "streets": 11,
+   "names": [
+    "1st Street",
+    "2nd Street",
+    "3rd Street",
+    "5th Street",
+    "Block Street",
+    "Oak Street",
+    "Pecan Street",
+    "Pine Street",
+    "Plum Street",
+    "Standish Street",
+    "Trail Street"
+   ]
+  },
+  "roads": [
+   {
+    "name": "Standish Street",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 2
+   },
+   {
+    "name": "3rd Street",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 32
+   }
+  ]
+ },
+ {
+  "address": "4378 Aldergate Dr, Decatur, GA 30035",
+  "matched": "4378 ALDERGATE DR, DECATUR, GA, 30035",
+  "lat": 33.727527602487,
+  "lon": -84.210659402965,
+  "subdivision": {
+   "streets": 15,
+   "names": [
+    "Aldergate Drive",
+    "April Lane",
+    "Buckingham Circle",
+    "Buckingham Court",
+    "Cross Lane",
+    "Dover Castle Drive",
+    "John Wesley Court",
+    "John Wesley Drive",
+    "Langdon Court",
+    "Leslie Brook Drive",
+    "Maplewood Drive",
+    "Newgate Drive"
+   ]
+  },
+  "roads": [
+   {
+    "name": "Aldergate Drive",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 6
+   },
+   {
+    "name": "Wesjay Lane",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 84
+   },
+   {
+    "name": "Cross Lane",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 116
+   }
+  ]
+ },
+ {
   "address": "418 E Robertson Ave, Copperas Cove, TX 76522",
   "matched": "418 E ROBERTSON AVE, COPPERAS COVE, TX, 76522",
   "lat": 31.117412861702,
   "lon": -97.894763683752,
+  "subdivision": {
+   "streets": 17,
+   "names": [
+    "Alfred Street",
+    "Ash Street",
+    "Bond Street",
+    "Cedar Drive",
+    "Clara Drive",
+    "Elm Street",
+    "Jennifer Circle",
+    "Jessica Circle",
+    "Laura Street",
+    "Margaret Lee Street",
+    "Martha Street",
+    "Phil Avenue"
+   ]
+  },
   "roads": [
    {
     "name": "Ash Street",
@@ -252,218 +414,122 @@
   ]
  },
  {
-  "address": "5535 Drexel Dr, Beaumont, TX 77713",
-  "matched": "5535 DREXELL ST, BEAUMONT, TX, 77713",
-  "lat": 30.129233080635,
-  "lon": -94.189873015819,
+  "address": "4223 W 23rd St, Little Rock, AR 72204",
+  "matched": "4223 W 23RD ST, LITTLE ROCK, AR, 72204",
+  "lat": 34.730541918723,
+  "lon": -92.320897245872,
+  "subdivision": {
+   "streets": 15,
+   "names": [
+    "Abigail Street",
+    "Adams Street",
+    "Bishop Warren Drive",
+    "Joanwood Lane",
+    "Lewis Street",
+    "Peyton Street",
+    "South Elm Street",
+    "Washington Street",
+    "West 19th Street",
+    "West 21st Street",
+    "West 22nd Street",
+    "West 23rd Street"
+   ]
+  },
   "roads": [
    {
-    "name": "Drexell Drive",
+    "name": "West 23rd Street",
     "ref": null,
     "class": "residential",
-    "lanes": "2",
-    "maxspeed": "30 mph",
-    "m": 6
+    "lanes": null,
+    "maxspeed": null,
+    "m": 7
    },
    {
-    "name": "Scenic Drive",
+    "name": "Lewis Street",
     "ref": null,
     "class": "residential",
-    "lanes": "2",
-    "maxspeed": "30 mph",
-    "m": 23
+    "lanes": null,
+    "maxspeed": null,
+    "m": 26
    },
    {
-    "name": "Scenic Drive",
+    "name": "Abigail Street",
     "ref": null,
     "class": "residential",
     "lanes": null,
-    "maxspeed": "30 mph",
-    "m": 23
+    "maxspeed": null,
+    "m": 79
    },
    {
-    "name": "North Major Drive",
-    "ref": "FM 364",
-    "class": "secondary",
-    "lanes": null,
-    "maxspeed": "50 mph",
-    "m": 68
-   }
-  ]
- },
- {
-  "address": "4841 W Paseo de las Colinas, Tucson, AZ 85745",
-  "matched": "4841 W PSO DE LAS COLINAS, TUCSON, AZ, 85745",
-  "lat": 32.288154843599,
-  "lon": -111.067911653455,
-  "roads": [
-   {
-    "name": "West Paseo de Las Colinas",
+    "name": "West 24th Street",
     "ref": null,
     "class": "residential",
     "lanes": null,
     "maxspeed": null,
-    "m": 8
+    "m": 94
    },
    {
-    "name": "North Placita de Las Colinas",
+    "name": "West 22nd Street",
     "ref": null,
-    "class": "residential",
+    "class": "tertiary",
     "lanes": null,
     "maxspeed": null,
-    "m": 104
-   }
-  ]
- },
- {
-  "address": "4 Vista Bella, Belen, NM 87002",
-  "matched": "4 VIS BELLA, BELEN, NM, 87002",
-  "lat": 34.569626437466,
-  "lon": -106.748912072365,
-  "roads": [
-   {
-    "name": "Vista Bella",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 5
+    "m": 109
    },
    {
-    "name": "Highway 304",
-    "ref": "NM 304",
-    "class": "secondary",
-    "lanes": "2",
-    "maxspeed": null,
-    "m": 8
-   },
-   {
-    "name": "Benavidez Road",
+    "name": "Lewis Street",
     "ref": null,
     "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 96
-   }
-  ]
- },
- {
-  "address": "1306 Greenwood Dr, Baytown, TX 77520",
-  "matched": "1306 GREENWOOD ST, BAYTOWN, TX, 77520",
-  "lat": 29.734515209945,
-  "lon": -94.94011792333,
-  "roads": [
-   {
-    "name": "Greenwood Street",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 5
-   },
-   {
-    "name": "Sherwood Street",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 63
-   },
-   {
-    "name": "Chilton Drive",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 92
-   }
-  ]
- },
- {
-  "address": "1618 E 42nd St, Odessa, TX 79762",
-  "matched": "1618 E 42ND ST, ODESSA, TX, 79762",
-  "lat": 31.887235207717,
-  "lon": -102.362379441894,
-  "roads": [
-   {
-    "name": "East 42nd Street",
-    "ref": "TX 191",
-    "class": "trunk",
-    "lanes": "7",
-    "maxspeed": null,
-    "m": 6
-   },
-   {
-    "name": "Winchester Avenue",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 9
-   },
-   {
-    "name": "Dakota Avenue",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 90
-   },
-   {
-    "name": "Melody Lane",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 98
-   },
-   {
-    "name": "Fernwood Street",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 100
-   }
-  ]
- },
- {
-  "address": "6721 Benefield Ave, Odessa, TX 79762",
-  "matched": "6721 BENEFIELD AVE, ODESSA, TX, 79762",
-  "lat": 31.910513172286,
-  "lon": -102.38422165832,
-  "roads": [
-   {
-    "name": "Benefield Avenue",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 6
-   },
-   {
-    "name": "East 68th Street",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 52
-   },
-   {
-    "name": "Alderfer Avenue",
-    "ref": null,
-    "class": "residential",
-    "lanes": null,
-    "maxspeed": null,
-    "m": 108
-   },
-   {
-    "name": "North Dixie Boulevard",
-    "ref": null,
-    "class": "secondary",
     "lanes": null,
     "maxspeed": null,
     "m": 112
+   },
+   {
+    "name": "West 22nd Street",
+    "ref": null,
+    "class": "tertiary",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 112
+   }
+  ]
+ },
+ {
+  "address": "187 Blanco Peak Dr, Kernersville, NC 27284",
+  "matched": "187 BLANCO PEAK DR, KERNERSVILLE, NC, 27284",
+  "lat": 36.146989342319,
+  "lon": -80.075423924836,
+  "subdivision": {
+   "streets": 10,
+   "names": [
+    "Alverstone Drive",
+    "Aquaview Drive",
+    "Blanco Peak Drive",
+    "Bona Court",
+    "Cloud Peak Court",
+    "Fairweather Drive",
+    "Gregory Way Drive",
+    "Rockford Road",
+    "William Brown Lane",
+    "birtwick park street"
+   ]
+  },
+  "roads": [
+   {
+    "name": "Blanco Peak Drive",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 6
+   },
+   {
+    "name": "Alverstone Drive",
+    "ref": null,
+    "class": "residential",
+    "lanes": null,
+    "maxspeed": null,
+    "m": 13
    }
   ]
  }

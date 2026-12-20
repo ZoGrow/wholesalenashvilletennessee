@@ -5,12 +5,11 @@ const SIGNATURE_URL = "https://nashville-sms-bot.holy-resonance-dc00.workers.dev
 // When the lead is ready for a human (or asks for one), it tags them and goes quiet.
 import Anthropic from "@anthropic-ai/sdk";
 import { SYSTEM_PROMPT } from "./prompt";
-import { BIG_CITIES } from "./cities";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
   AUTO_OFFERS?: string; // "on": send the opening offer by itself ~1 hour after a qualified card (Zack 2026-11-29)
-  RURAL_MILES?: string; // "too rural" = farther than this from any 50k+ city (Zack 2026-12-19; default 25)
+  RURAL_MIN_STREETS?: string; // "too rural" = fewer named neighborhood streets than this within 400 m (Zack 2026-12-20; default 5)
   OFF_DAYS?: string; // comma/space separated Central dates (YYYY-MM-DD) with no outbound check-ins or follow-ups
   SLACK_BOT_NAME?: string;
   SLACK_WEBHOOK_URL?: string; // optional: qualified leads are posted to this Slack channel
@@ -479,18 +478,20 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
           decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's an older build, but if you have anything off-market built after 1950, I'd love to see it.";
       }
     }
-    // Zack 2026-12-19: "we need to avoid deals that are too rural". Too far from any city of 50k+ people = pass.
+    // Zack 2026-12-19 "avoid deals that are too rural", 12-20: "just needs to have at least some established
+    // subdivisions". Fewer than RURAL_MIN_STREETS named neighborhood streets within 400 m = too rural, pass.
     let point: { lat: number; lon: number } | null = null;
     if (decision.deal === "qualified") point = await housePoint(decision.lead?.address || "", env, zhouse).catch((e) => { console.error("housePoint", e); return null; });
     if (decision.deal === "qualified" && point) {
-      const near = nearestBigCity(point.lat, point.lon), limit = Number(env.RURAL_MILES || "25");
-      if (near.miles > limit) {
-        console.log("too rural, passing", contactId, decision.lead?.address, near);
+      const streets = await neighborhoodStreets(point).catch((e) => { console.error("neighborhoodStreets", e); return null; });
+      const min = Number(env.RURAL_MIN_STREETS || "5");
+      if (streets !== null && streets.length < min) {
+        console.log("too rural, passing", contactId, decision.lead?.address, streets);
         decision.deal = "not_qualified";
         decision.handoff = false;
-        decision.note = `Too rural (${Math.round(near.miles)} mi from ${near.name}, the closest city of 50k+), Zack passes on those. ${decision.note || ""}`;
+        decision.note = `Too rural (only ${streets.length} neighborhood street${streets.length === 1 ? "" : "s"} within a quarter mile, no established subdivision), Zack passes on those. ${decision.note || ""}`;
         if (PROMISED_NUMBERS.test(decision.reply || "") || /\b(numbers|offer)\b/i.test(decision.reply || ""))
-          decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's a bit too far out for my buyers, but if you have anything off-market closer to town, I'd love to see it.";
+          decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's a bit too far out for my buyers, but if you have anything off-market inside an established neighborhood, I'd love to see it.";
       }
     }
     if (decision.deal === "qualified") {
@@ -701,14 +702,17 @@ async function ensureZestimate(decision: Decision, contactId: string, env: Env):
  *  the house: motorway/trunk/primary/secondary within BUSY_ROAD_METERS of the point. Returns the road's name
  *  when it's on one, "" when it's not, and throws when a lookup fails (the caller then lets the lead through). */
 const BUSY_ROAD_METERS = 45;
-function nearestBigCity(lat: number, lon: number): { name: string; miles: number } {
-  let best = { name: "", miles: 1e9 };
-  for (const [name, la, lo] of BIG_CITIES) {
-    const p = Math.PI / 180, a = Math.sin((la - lat) * p / 2) ** 2 + Math.cos(lat * p) * Math.cos(la * p) * Math.sin((lo - lon) * p / 2) ** 2;
-    const miles = 2 * 3958.8 * Math.asin(Math.sqrt(a));
-    if (miles < best.miles) best = { name, miles };
+/** Named neighborhood streets (OSM residential/living_street) within 400 m: an established subdivision has many. */
+async function neighborhoodStreets(pt: { lat: number; lon: number }): Promise<string[]> {
+  const q = `[out:json][timeout:20];way(around:400,${pt.lat},${pt.lon})["highway"~"^(residential|living_street)$"]["name"];out tags;`;
+  for (const url of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "User-Agent": "wholesale-lead-bot/1.0", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(25000) });
+      if (r.ok) return [...new Set((((await r.json()) as any).elements ?? []).map((w: any) => String(w.tags?.name || "")).filter(Boolean))] as string[];
+    } catch { /* next mirror */ }
   }
-  return best;
+  throw new Error("overpass failed");
 }
 
 /** The house's spot on the map: Zillow's point (on the house), else the Census geocoder (along the street). */

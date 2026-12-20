@@ -51,7 +51,17 @@ for addr in sys.argv[1].split("|"):
     roads = sorted(({"name": w["tags"].get("name") or w["tags"].get("ref"), "ref": w["tags"].get("ref"), "class": w["tags"]["highway"],
                      "lanes": w["tags"].get("lanes"), "maxspeed": w["tags"].get("maxspeed"), "m": dist_m(lat, lon, w["geometry"])}
                     for w in data.get("elements", [])), key=lambda r: r["m"])
-    out.append({"address": addr, "matched": matched, "lat": lat, "lon": lon, "roads": roads})
+    # Zack 2026-12-19/20 "too rural": an established subdivision around the house = named residential streets nearby.
+    sq = f'[out:json][timeout:25];way(around:400,{lat},{lon})["highway"~"^(residential|living_street)$"]["name"];out tags;'
+    sub = None
+    for mirror in ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"] * 2:
+        try:
+            sd = get(mirror, urllib.parse.urlencode({"data": sq}).encode())
+            names = sorted({w["tags"]["name"] for w in sd.get("elements", [])})
+            sub = {"streets": len(names), "names": names[:12]}; break
+        except Exception as e:
+            print("overpass", mirror, e); time.sleep(3)
+    out.append({"address": addr, "matched": matched, "lat": lat, "lon": lon, "subdivision": sub, "roads": roads})
     time.sleep(2)
 json.dump(out, open("stats/road_check.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

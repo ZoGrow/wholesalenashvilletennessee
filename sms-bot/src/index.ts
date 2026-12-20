@@ -1265,7 +1265,30 @@ function offerPrice(text: string): number | null {
 }
 
 const OFFER_CHANNEL = "C0C9A8D6AS2"; // #wholesaling-hot-lead
-const DONE_MARKS = ["eyes", "white_check_mark", "warning", "fast_forward", "memo"]; // our reactions = already handled
+const DONE_MARKS = ["eyes", "white_check_mark", "warning", "fast_forward", "memo", "bookmark"]; // our reactions = already handled
+
+// Zack 2026-12-19: he rates lead quality in the card's thread ("good", "bad - asking too high", 👍/👎) so we can
+// tune what Iris sends him. A rating is never an offer. Tags lead-good/lead-bad + a GHL note with his reason.
+function leadRating(text: string): { rating: "good" | "bad"; reason: string } | null {
+  const t = text.replace(/<[^>]*>/g, "").trim();
+  const m = t.match(/^(?:(good|great|solid|bad|trash|junk|terrible)(?:\s+lead)?\b|(👍|👎|:\+1:|:-1:|:thumbsup:|:thumbsdown:))\s*[:,.!\-–]*\s*([\s\S]*)$/i);
+  if (!m) return null;
+  const w = (m[1] || m[2] || "").toLowerCase();
+  const good = ["good", "great", "solid", "👍", ":+1:", ":thumbsup:"].includes(w);
+  return { rating: good ? "good" : "bad", reason: (m[3] || "").trim().slice(0, 500) };
+}
+
+function ratingHasOffer(r: { reason: string }): boolean {
+  return /\d|\b(yes|yep|send|offer|don'?t|do not|hold|wait|stop)\b/i.test(r.reason);
+}
+
+async function saveLeadRating(cardText: string, r: { rating: "good" | "bad"; reason: string }, env: Env): Promise<void> {
+  const contactId = cardText.match(/contacts\/detail\/([A-Za-z0-9]+)/)?.[1];
+  if (!contactId) throw new Error("no GHL contact on this card");
+  await ghl(env, `/contacts/${contactId}/tags`, "DELETE", { tags: [r.rating === "good" ? "lead-bad" : "lead-good"] });
+  await ghl(env, `/contacts/${contactId}/tags`, "POST", { tags: [`lead-${r.rating}`] });
+  await ghl(env, `/contacts/${contactId}/notes`, "POST", { body: `Lead rating from Zack: ${r.rating.toUpperCase()}${r.reason ? ` (${r.reason})` : ""}` });
+}
 
 /** Every minute: Zack's "yes" / number replies on lead cards in the last 3 hours that the bot hasn't marked yet.
  *  Only the newest one per card is sent; older ones get ⏩ so a card never gets two offers from one batch. */
@@ -1298,7 +1321,9 @@ async function pollSlackOffers(env: Env, hours = 3): Promise<Record<string, unkn
         if (card.reply_count) {
           // Any reply from Zack takes over: a number/yes goes through the normal path, "no" stops it.
           const rs: any[] = (await slackGet(env, "conversations.replies", { channel: OFFER_CHANNEL, ts: card.ts, limit: "100" })).messages ?? [];
-          if (rs.some((r) => r.ts !== card.ts && !r.bot_id && (!env.SLACK_ZACK_USER || r.user === env.SLACK_ZACK_USER))) {
+          // A "good" rating doesn't take over (the offer still goes); a "bad" rating or anything else does.
+          if (rs.some((r) => r.ts !== card.ts && !r.bot_id && (!env.SLACK_ZACK_USER || r.user === env.SLACK_ZACK_USER) &&
+              !(leadRating(r.text || "")?.rating === "good" && !ratingHasOffer(leadRating(r.text || "")!)))) {
             await slack(env, "reactions.add", { channel: OFFER_CHANNEL, timestamp: card.ts, name: "memo" });
             continue;
           }
@@ -1325,6 +1350,17 @@ async function pollSlackOffers(env: Env, hours = 3): Promise<Record<string, unkn
     const todo: { r: any; price: number; o: OfferOpts }[] = [];
     for (const r of mine) {
       const t = (r.text || "").replace(/<[^>]*>/g, "").trim();
+      const rating = leadRating(t);
+      if (rating) {
+        try {
+          await saveLeadRating(card.text || "", rating, env);
+          await slack(env, "reactions.add", { channel: OFFER_CHANNEL, timestamp: r.ts, name: "bookmark" });
+        } catch (e) {
+          console.error("lead rating failed", e);
+          await slack(env, "reactions.add", { channel: OFFER_CHANNEL, timestamp: r.ts, name: "warning" });
+        }
+        if (!ratingHasOffer(rating)) continue; // "good, send 90k" still goes on to the offer path
+      }
       if (/^(:[a-z_]+:|✅|⚠️|🎉|❌|🔁|📤)/.test(t) || /Sent using\*? Claude/i.test(t)) continue; // status notes, not offers
       const quick = offerPrice(t);
       if (quick !== null) { todo.push({ r, price: quick, o: {} }); continue; }

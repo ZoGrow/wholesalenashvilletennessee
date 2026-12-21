@@ -1,18 +1,18 @@
-📈 *Weekly scorecard* (week ending Dec 15)
+📈 *Weekly scorecard* (week ending Dec 21)
 
-📤 Texts sent: *4,000* (from 6,586 agents scraped, 38,924 agents texted all-time)
+📤 Texts sent: *3,514* (from 7,679 agents scraped, 42,332 agents texted all-time)
 
-Agents who replied: *+187* this week (5,758 total)
-Warm (something later): *+38* this week (978 total)
-Qualified leads: *+0* this week (241 total)
-Didn't qualify: *+37* this week (1,208 total)
-Handed to you: *+2* this week (329 total)
+Agents who replied: *+568* this week (6,139 total)
+Warm (something later): *+95* this week (1,035 total)
+Qualified leads: *+6* this week (247 total)
+Didn't qualify: *+131* this week (1,302 total)
+Handed to you: *+13* this week (340 total)
 
-Reply rate: 4.7% of this week's texts
+Reply rate: 16.2% of this week's texts
 
-🎯 Qualified leads you made an offer on: *91 of 240* (38%, goal 90%)
-No offer yet: Vy Le Ton, Danielle Reed, Irene Lindsey, Nikki Hall, Bailey Braunecker, Jerome Vinson, Kristina Berezhna, Stewart Shankel and more
+🎯 Qualified leads you made an offer on: *96 of 246* (39%, goal 90%)
+No offer yet: Justine Peltier, Ncrea Creips - Realtor, Vy Le Ton, Danielle Reed, Irene Lindsey, Nikki Hall, Bailey Braunecker, Jerome Vinson, Kristina Berezhna and more
 
-Opted out: *+29* this week (1,339 total)
-First text failed: *+34* this week (1,440 total)
-Bot text blocked by carrier: *+5* this week (296 total)
+Opted out: *+159* this week (1,469 total)
+First text failed: *+186* this week (1,592 total)
+Bot text blocked by carrier: *+27* this week (318 total)

@@ -732,14 +732,18 @@ async function ensureZestimate(decision: Decision, contactId: string, env: Env):
  *  the house: motorway/trunk/primary/secondary within BUSY_ROAD_METERS of the point. Returns the road's name
  *  when it's on one, "" when it's not, and throws when a lookup fails (the caller then lets the lead through). */
 const BUSY_ROAD_METERS = 45;
+// 2026-12-21: from the Worker, overpass-api.de answers 521 and the private.coffee/kumi mirrors return "runtime error"
+// (so every map check failed and busy-road houses slipped through). overpass.openstreetmap.fr works; it goes first, twice.
+const OVERPASS_URLS = ["https://overpass.openstreetmap.fr/api/interpreter", "https://overpass-api.de/api/interpreter",
+  "https://overpass.openstreetmap.fr/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 /** Named neighborhood streets (OSM residential/living_street) within 400 m: an established subdivision has many. */
 async function neighborhoodStreets(pt: { lat: number; lon: number }): Promise<string[]> {
   const q = `[out:json][timeout:20];way(around:400,${pt.lat},${pt.lon})["highway"~"^(residential|living_street)$"]["name"];out tags;`;
-  for (const url of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-    "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]) {
+  for (const url of OVERPASS_URLS) {
     try {
       const r = await fetch(url, { method: "POST", headers: { "User-Agent": "wholesale-lead-bot/1.0", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(25000) });
-      if (r.ok) return [...new Set((((await r.json()) as any).elements ?? []).map((w: any) => String(w.tags?.name || "")).filter(Boolean))] as string[];
+      const j: any = r.ok ? await r.json() : null;
+      if (j && !/error|timed out/i.test(String(j.remark || ""))) return [...new Set(((j as any).elements ?? []).map((w: any) => String(w.tags?.name || "")).filter(Boolean))] as string[];
     } catch { /* next mirror */ }
   }
   throw new Error("overpass failed");
@@ -782,11 +786,10 @@ async function busyRoad(address: string, env: Env, zhouse?: any, point?: { lat: 
   // a tertiary road counts too when it's the road the house sits on (the nearest road, within 70 m).
   const q = `[out:json][timeout:20];way(around:150,${lat},${lon})["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street)$"];out tags geom;`;
   let data: any = null;
-  for (const url of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-    "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]) { // flaky mirrors: second pass
+  for (const url of OVERPASS_URLS) { // flaky mirrors: second pass
     try {
       const r = await fetch(url, { method: "POST", headers: { ...UA, "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(25000) });
-      if (r.ok) { data = await r.json(); break; }
+      if (r.ok) { const j: any = await r.json(); if (!/error|timed out/i.test(String(j?.remark || ""))) { data = j; break; } }
     } catch { /* next mirror */ }
   }
   if (!data) throw new Error("overpass failed");

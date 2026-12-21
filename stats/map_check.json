@@ -1,28 +1,48 @@
 {
- "address": "2005 Ashland Hwy, Talladega, AL 35160",
+ "address": "210 E North St, Silver Lake, WI 53170",
  "point": {
-  "lat": 33.418613922898,
-  "lon": -86.064450152825
+  "lat": 42.550580640294,
+  "lon": -88.16910819952
  },
  "streets": [
-  "Crestview Road",
-  "Hubbard Drive",
-  "Geneva Road",
-  "Freeman Drive",
-  "Mc Kinney Street",
-  "Saxon Drive"
+  "South 6th Street",
+  "North Street",
+  "Katie Drive",
+  "East North Street",
+  "Chestnut Street",
+  "Park Street",
+  "North School Street",
+  "East Prosser Street",
+  "Depot Street",
+  "North 5th Street",
+  "South 4th Street",
+  "4th Court",
+  "North 2nd Street",
+  "Evergreen Avenue",
+  "Railroad Street",
+  "1st Street",
+  "North 3rd Street",
+  "West Lake Street",
+  "North 4th Street",
+  "North 1st Street",
+  "North Riverside Drive",
+  "East Northwater Street",
+  "South 3rd Street",
+  "West North Water Street",
+  "5th Street",
+  "East Lake Street"
  ],
- "road": "Ashland Highway / AL 77",
+ "road": "",
  "raw": [
   {
    "u": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
    "status": 200,
-   "body": "{ \"version\": 0.6, \"generator\": \"Overpass API 0.7.62.4 2390de5a\", \"osm3s\": { \"timestamp_osm_base\": \"2026-12-21T19:54:02Z\", \"copyright\": \"The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.\" }, \"elements\": [ { \"type\": \"way\", \"id\": 8839545, \"tags\": { \"highway\": \"residential\", \"name\": \"Crestview Road\", \"tiger:cfcc\": \"A41\", \"tiger:county\": \"Talladega, AL\", \"tiger:name_base\": \"Crestview\", \"tiger:name_type\": \"Rd\", \"tiger:reviewed\": \"no\", \"tiger:zip_left\": \"35160\", \"tiger:zip_right\": \"35160\" } }, { \"type\": \"way\", \"id\": 451634574, \"tags\": { \"highway\""
+   "body": "{ \"version\": 0.6, \"generator\": \"Overpass API 0.7.62.4 2390de5a\", \"osm3s\": { \"timestamp_osm_base\": \"2026-12-21T19:56:04Z\", \"copyright\": \"The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.\" }, \"elements\": [ { \"type\": \"way\", \"id\": 21498493, \"tags\": { \"highway\": \"residential\", \"name\": \"East North Street\", \"tiger:cfcc\": \"A41\", \"tiger:county\": \"Kenosha, WI\", \"tiger:name_base\": \"North\", \"tiger:name_direction_prefix\": \"E\", \"tiger:name_type\": \"St\", \"tiger:reviewed\": \"no\", \"tiger:zip_left\": \"53170\", \"tiger:zip_right\": \"53170\" } }, { \"type\": \"way\", \"i"
   },
   {
    "u": "https://overpass.openstreetmap.fr/api/interpreter",
    "status": 200,
-   "body": "{ \"version\": 0.6, \"generator\": \"Overpass API via overpass-rust v.0.3.6\", \"osm3s\": { \"timestamp_osm_base\": \"2026-12-21T19:53:00Z\", \"copyright\": \"The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.\" }, \"elements\": [ { \"type\": \"way\", \"id\": 8839545, \"tags\": { \"highway\": \"residential\", \"name\": \"Crestview Road\", \"tiger:cfcc\": \"A41\", \"tiger:county\": \"Talladega, AL\", \"tiger:name_base\": \"Crestview\", \"tiger:name_type\": \"Rd\", \"tiger:reviewed\": \"no\", \"tiger:zip_left\": \"35160\", \"tiger:zip_right\": \"35160\" } }, { \"type\": \"way\", \"id\": 451634574, \"tags\": { \""
+   "body": "{ \"version\": 0.6, \"generator\": \"Overpass API via overpass-rust v.0.3.6\", \"osm3s\": { \"timestamp_osm_base\": \"2026-12-21T19:57:05Z\", \"copyright\": \"The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.\" }, \"elements\": [ { \"type\": \"way\", \"id\": 21498493, \"tags\": { \"highway\": \"residential\", \"name\": \"East North Street\", \"tiger:cfcc\": \"A41\", \"tiger:county\": \"Kenosha, WI\", \"tiger:name_base\": \"North\", \"tiger:name_direction_prefix\": \"E\", \"tiger:name_type\": \"St\", \"tiger:reviewed\": \"no\", \"tiger:zip_left\": \"53170\", \"tiger:zip_right\": \"53170\" } }, { \"type\": \""
   },
   {
    "u": "https://overpass.openstreetmap.ru/api/interpreter",
@@ -31,8 +51,7 @@
   },
   {
    "u": "https://z.overpass-api.de/api/interpreter",
-   "status": 502,
-   "body": "error code: 502 "
+   "error": "TimeoutError: The operation was aborted due to timeout"
   },
   {
    "u": "https://lz4.overpass-api.de/api/interpreter",

@@ -4,14 +4,7 @@
   "lat": 33.418613922898,
   "lon": -86.064450152825
  },
- "streets": [
-  "Crestview Road",
-  "Hubbard Drive",
-  "Geneva Road",
-  "Freeman Drive",
-  "Mc Kinney Street",
-  "Saxon Drive"
- ],
+ "streetsError": "Error: overpass failed",
  "roadError": "Error: overpass failed",
  "raw": [
   {

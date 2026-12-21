@@ -1,0 +1,25 @@
+{
+ "address": "2005 Ashland Hwy, Talladega, AL 35160",
+ "point": {
+  "lat": 33.418613922898,
+  "lon": -86.064450152825
+ },
+ "streetsError": "Error: overpass failed",
+ "roadError": "Error: overpass failed",
+ "raw": [
+  {
+   "u": "https://overpass-api.de/api/interpreter",
+   "error": "TimeoutError: The operation was aborted due to timeout"
+  },
+  {
+   "u": "https://overpass.private.coffee/api/interpreter",
+   "status": 200,
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:"
+  },
+  {
+   "u": "https://overpass.kumi.systems/api/interpreter",
+   "status": 200,
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:"
+  }
+ ]
+}

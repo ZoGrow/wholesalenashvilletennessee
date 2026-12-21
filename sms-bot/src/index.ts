@@ -79,7 +79,7 @@ export default {
         try { out.streets = await neighborhoodStreets(pt); } catch (e) { out.streetsError = String(e); }
         try { out.road = await busyRoad(address, env, null, pt); } catch (e) { out.roadError = String(e); }
         const raw: any[] = [];
-        for (const u of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+        for (const u of ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.openstreetmap.fr/api/interpreter", "https://overpass.openstreetmap.ru/api/interpreter", "https://z.overpass-api.de/api/interpreter", "https://lz4.overpass-api.de/api/interpreter"]) {
           try {
             const r = await fetch(u, { method: "POST", headers: { "User-Agent": "wholesale-lead-bot/1.0", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: `[out:json];way(around:50,${pt.lat},${pt.lon})["highway"];out tags;` }), signal: AbortSignal.timeout(25000) });
             raw.push({ u, status: r.status, body: (await r.text()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 600) });

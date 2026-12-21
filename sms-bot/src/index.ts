@@ -82,7 +82,7 @@ export default {
         for (const u of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
           try {
             const r = await fetch(u, { method: "POST", headers: { "User-Agent": "wholesale-lead-bot/1.0", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: `[out:json];way(around:50,${pt.lat},${pt.lon})["highway"];out tags;` }), signal: AbortSignal.timeout(25000) });
-            raw.push({ u, status: r.status, body: (await r.text()).slice(0, 200) });
+            raw.push({ u, status: r.status, body: (await r.text()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 600) });
           } catch (e) { raw.push({ u, error: String(e) }); }
         }
         out.raw = raw;

@@ -4,18 +4,25 @@
   "lat": 33.418613922898,
   "lon": -86.064450152825
  },
- "streetsError": "Error: overpass failed",
- "roadError": "Error: overpass failed",
+ "streets": [
+  "Crestview Road",
+  "Hubbard Drive",
+  "Geneva Road",
+  "Freeman Drive",
+  "Mc Kinney Street",
+  "Saxon Drive"
+ ],
+ "road": "Ashland Highway / AL 77",
  "raw": [
   {
    "u": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-   "status": 504,
-   "body": "error code: 504 "
+   "status": 200,
+   "body": "{ \"version\": 0.6, \"generator\": \"Overpass API 0.7.62.4 2390de5a\", \"osm3s\": { \"timestamp_osm_base\": \"2026-12-21T19:54:02Z\", \"copyright\": \"The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.\" }, \"elements\": [ { \"type\": \"way\", \"id\": 8839545, \"tags\": { \"highway\": \"residential\", \"name\": \"Crestview Road\", \"tiger:cfcc\": \"A41\", \"tiger:county\": \"Talladega, AL\", \"tiger:name_base\": \"Crestview\", \"tiger:name_type\": \"Rd\", \"tiger:reviewed\": \"no\", \"tiger:zip_left\": \"35160\", \"tiger:zip_right\": \"35160\" } }, { \"type\": \"way\", \"id\": 451634574, \"tags\": { \"highway\""
   },
   {
    "u": "https://overpass.openstreetmap.fr/api/interpreter",
    "status": 200,
-   "body": "{ \"version\": 0.6, \"generator\": \"Overpass API via overpass-rust v.0.3.6\", \"osm3s\": { \"timestamp_osm_base\": \"2026-12-21T19:49:55Z\", \"copyright\": \"The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.\" }, \"elements\": [ { \"type\": \"way\", \"id\": 8839545, \"tags\": { \"highway\": \"residential\", \"name\": \"Crestview Road\", \"tiger:cfcc\": \"A41\", \"tiger:county\": \"Talladega, AL\", \"tiger:name_base\": \"Crestview\", \"tiger:name_type\": \"Rd\", \"tiger:reviewed\": \"no\", \"tiger:zip_left\": \"35160\", \"tiger:zip_right\": \"35160\" } }, { \"type\": \"way\", \"id\": 451634574, \"tags\": { \""
+   "body": "{ \"version\": 0.6, \"generator\": \"Overpass API via overpass-rust v.0.3.6\", \"osm3s\": { \"timestamp_osm_base\": \"2026-12-21T19:53:00Z\", \"copyright\": \"The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.\" }, \"elements\": [ { \"type\": \"way\", \"id\": 8839545, \"tags\": { \"highway\": \"residential\", \"name\": \"Crestview Road\", \"tiger:cfcc\": \"A41\", \"tiger:county\": \"Talladega, AL\", \"tiger:name_base\": \"Crestview\", \"tiger:name_type\": \"Rd\", \"tiger:reviewed\": \"no\", \"tiger:zip_left\": \"35160\", \"tiger:zip_right\": \"35160\" } }, { \"type\": \"way\", \"id\": 451634574, \"tags\": { \""
   },
   {
    "u": "https://overpass.openstreetmap.ru/api/interpreter",
@@ -24,12 +31,13 @@
   },
   {
    "u": "https://z.overpass-api.de/api/interpreter",
-   "status": 521,
-   "body": "error code: 521 "
+   "status": 502,
+   "body": "error code: 502 "
   },
   {
    "u": "https://lz4.overpass-api.de/api/interpreter",
-   "error": "TimeoutError: The operation was aborted due to timeout"
+   "status": 502,
+   "body": "error code: 502 "
   }
  ]
 }

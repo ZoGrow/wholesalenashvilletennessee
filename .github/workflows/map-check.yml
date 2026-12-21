@@ -1,0 +1,30 @@
+name: Map check inside the bot (test)
+
+on:
+  workflow_dispatch:
+    inputs:
+      address:
+        description: "One address"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          WEBHOOK_SECRET: ${{ secrets.SMS_BOT_WEBHOOK_SECRET }}
+          ADDRESS: ${{ inputs.address }}
+        run: |
+          mkdir -p stats
+          curl -sS -G "$(cat sms-bot/deployed_url.txt)/map-check" --data-urlencode "key=$WEBHOOK_SECRET" --data-urlencode "address=$ADDRESS" -o stats/map_check.json --max-time 300
+          cat stats/map_check.json
+      - run: |
+          git config user.name "lead-pipeline"
+          git config user.email "lead-pipeline@users.noreply.github.com"
+          git add stats/map_check.json
+          git commit -m "Map check" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main

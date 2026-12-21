@@ -70,6 +70,25 @@ export default {
     if (url.pathname === "/slack-poll" && url.searchParams.get("key") === env.WEBHOOK_SECRET) {
       try { return new Response(JSON.stringify(await pollSlackOffers(env, Number(url.searchParams.get("hours")) || 3))); } catch (e) { return new Response(`error: ${e}`, { status: 500 }); }
     }
+    if (url.pathname === "/map-check" && url.searchParams.get("key") === env.WEBHOOK_SECRET) {
+      // Debug the map checks from inside the Worker (Zack 2026-12-21: every card said "couldn't check the map").
+      const address = url.searchParams.get("address") || "", out: Record<string, unknown> = { address };
+      let pt: any = null;
+      try { pt = await housePoint(address, env); out.point = pt; } catch (e) { out.pointError = String(e); }
+      if (pt) {
+        try { out.streets = await neighborhoodStreets(pt); } catch (e) { out.streetsError = String(e); }
+        try { out.road = await busyRoad(address, env, null, pt); } catch (e) { out.roadError = String(e); }
+        const raw: any[] = [];
+        for (const u of ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+          try {
+            const r = await fetch(u, { method: "POST", headers: { "User-Agent": "wholesale-lead-bot/1.0", "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: `[out:json];way(around:50,${pt.lat},${pt.lon})["highway"];out tags;` }), signal: AbortSignal.timeout(25000) });
+            raw.push({ u, status: r.status, body: (await r.text()).slice(0, 200) });
+          } catch (e) { raw.push({ u, error: String(e) }); }
+        }
+        out.raw = raw;
+      }
+      return new Response(JSON.stringify(out, null, 1), { headers: { "content-type": "application/json" } });
+    }
     if (req.method === "GET") return new Response("sms bot ok");
     if (req.method !== "POST" || url.searchParams.get("key") !== env.WEBHOOK_SECRET) {
       return new Response("not found", { status: 404 });
@@ -512,6 +531,17 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
     // Zack 2026-11-30: offers stalled on "no repairs"/"no comps". Fill sqft, close comps and a repair level
     // ourselves before the card goes out, so the calculator can run and the offer can auto-send.
     if (decision.deal === "qualified") await fillDealInputs(decision.lead, contactId, env).catch((e) => console.error("fillDealInputs", e));
+    // Zack 2026-12-21: "the house is not livable so we cannot work this deal" (976 Bonita Dr, full gut, max offer
+    // under $0). Not livable / full gut = pass, even if the model qualified it.
+    if (decision.deal === "qualified" && (/full[_ -]?gut/i.test(decision.lead?.repair_level || "") ||
+        /\b(not|un)\s?livable|uninhabitable|condemned|burn(ed|t)[- ]out|fire[- ]gutted|collaps/i.test(`${decision.lead?.condition || ""} ${decision.lead?.occupancy || ""}`))) {
+      console.log("not livable, passing", contactId, decision.lead?.address);
+      decision.deal = "not_qualified";
+      decision.handoff = false;
+      decision.note = `Not livable (${(decision.lead?.condition || decision.lead?.repair_level || "").slice(0, 120)}), Zack can't work those. ${decision.note || ""}`;
+      if (PROMISED_NUMBERS.test(decision.reply || "") || /\b(numbers|offer)\b/i.test(decision.reply || ""))
+        decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's not livable right now, but if you have anything that needs work and someone could still live in, I'd love to see it.";
+    }
     const over = decision.deal === "qualified" ? overPercent(decision.lead, env) : "";
     if (over) {
       console.log("asking over the qualify % of Zestimate, passing", contactId, over);

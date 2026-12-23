@@ -1,21 +1,20 @@
 {
  "mode": "send",
- "tagged": 43885,
+ "tagged": 44155,
  "eligible": 0,
  "skipped": {
-  "dnd": 1484,
-  "they replied": 1549,
-  "tag agent-replied": 6322,
-  "tag opted-out": 1237,
-  "bad number (Error 30003 - Number)": 4,
+  "tag agent-replied": 6440,
+  "dnd": 1494,
+  "tag opted-out": 1249,
+  "bad number (Error 30003 - Number)": 5,
   "tag dnd-skipped": 37,
-  "read error 400": 1,
   "no messages": 12,
+  "they replied": 1556,
   "tag not-qualified": 2,
   "tag hot-lead": 4
  },
  "errors": {
-  "Error 30003 - Number unreachable or out of service.": 4
+  "Error 30003 - Number unreachable or out of service.": 5
  },
  "sent": 0,
  "delivered": 0,

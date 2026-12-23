@@ -1,2 +1,4 @@
 # No outbound outreach on these Central-time dates (daily texts, resends, bot check-ins, offer follow-ups).
 2026-11-26 Thanksgiving (Zack 2026-11-25)
+2026-12-24 Christmas Eve (Zack 2026-12-23)
+2026-12-25 Christmas (Zack 2026-12-23)

@@ -1,167 +1,6 @@
 {
  "matches": [
   {
-   "id": "9Kcp5s",
-   "name": "hayden johnston",
-   "city": "Greeneville",
-   "state": "TN",
-   "tags": [
-    "apify-daily-lead"
-   ],
-   "dnd": null,
-   "dndSettings": null,
-   "messages": [
-    {
-     "altId": "SM6c1bff6594f019eaf6413be2fdc6bfee",
-     "attachments": [],
-     "body": "let me know",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-22T20:49:13.114Z",
-     "dateUpdated": "2026-12-22T20:49:19.457Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "jk1yBBt4rkv2q6AgRvE1",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+14236204069",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SM74487f91136e6605bd49f77022fd56a2",
-     "attachments": [],
-     "body": "Hey Hayden, my name is Zack. I am in an investor here in Greeneville looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-22T17:49:12.292Z",
-     "dateUpdated": "2026-12-22T17:49:45.565Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "ERL6e9OJcLDXL1yRwcwT",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+14236204069",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    }
-   ],
-   "notes": []
-  },
-  {
-   "id": "u9061A",
-   "name": "sandy hayden",
-   "city": "Valdosta",
-   "state": "GA",
-   "tags": [
-    "apify-daily-lead"
-   ],
-   "dnd": null,
-   "dndSettings": null,
-   "messages": [
-    {
-     "altId": "SM92eae7e00effc31883f006fe1d7d831a",
-     "attachments": [],
-     "body": "let me know",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-21T21:18:06.292Z",
-     "dateUpdated": "2026-12-21T21:18:11.439Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "gMnOS0jfo7HUeqgZcCVB",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+12295600944",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SM01adec33bd3edad68bc142d55c371bba",
-     "attachments": [],
-     "body": "Hey Sandy, my name is Zack. I am in an investor here in Valdosta looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-21T18:18:05.233Z",
-     "dateUpdated": "2026-12-21T18:20:19.640Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "6W9nV7hXtiNC2uY1FHlO",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+12295600944",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    }
-   ],
-   "notes": []
-  },
-  {
-   "id": "WkubTN",
-   "name": "patricia hayden-reber",
-   "city": "Los Lunas",
-   "state": "NM",
-   "tags": [
-    "apify-daily-lead",
-    "agent-replied"
-   ],
-   "dnd": null,
-   "dndSettings": null,
-   "messages": [
-    {
-     "altId": "SMec663430bc00af2fc0b56c14590b65e4",
-     "attachments": [],
-     "body": "Totally get it. Any clients with a house that needs a lot of work, an inherited place, or a landlord who's done? Those are the ones I can help with before they ever list.",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-10T17:56:45.355Z",
-     "dateUpdated": "2026-12-10T17:56:50.240Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "hdNt6ziR68qtkG6nQCYE",
-     "messageType": "TYPE_SMS",
-     "source": "app",
-     "status": "delivered",
-     "to": "+15056005030",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SMfd8e25e03a223b579349605c348d7343",
-     "attachments": [],
-     "body": "None",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-10T17:56:24.966Z",
-     "dateUpdated": "2026-12-10T17:56:24.966Z",
-     "direction": "inbound",
-     "from": "+15056005030",
-     "id": "jZpAH1QKeUn0XKozONpG",
-     "messageType": "TYPE_SMS",
-     "source": "app",
-     "status": "delivered",
-     "to": "+18323451435",
-     "type": 2
-    },
-    {
-     "altId": "SM93ed12e939ff6ab2d9fe893a9b584fbd",
-     "attachments": [],
-     "body": "Hey Patricia, my name is Zack. I am in an investor here in Los Lunas looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-12-10T17:48:49.528Z",
-     "dateUpdated": "2026-12-10T17:50:11.048Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "j4DBaApK1RDyyB3oiF7A",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+15056005030",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    }
-   ],
-   "notes": []
-  },
-  {
    "id": "Ab9okL",
    "name": "hayden eastwood",
    "city": "Round Rock",
@@ -218,12 +57,44 @@
     "apify-daily-lead",
     "agent-replied",
     "warm-lead",
-    "not-qualified",
-    "bot-seen-1798320426978"
+    "bot-seen-1798320426978",
+    "road-ok"
    ],
    "dnd": null,
    "dndSettings": null,
    "messages": [
+    {
+     "altId": "SM97034f969ec62b60933e6ca8a502c406",
+     "attachments": [],
+     "body": "If you could send me your full list of requirements so I can make sure I'm sending you the right properties that would be helpful.",
+     "contentType": "text/plain",
+     "dateAdded": "2026-12-26T21:49:32.586Z",
+     "dateUpdated": "2026-12-26T21:49:32.586Z",
+     "direction": "inbound",
+     "from": "+17373525291",
+     "id": "nxTDbmN6aFT6siUoA2Az",
+     "messageType": "TYPE_SMS",
+     "source": "app",
+     "status": "delivered",
+     "to": "+18323451435",
+     "type": 2
+    },
+    {
+     "altId": "SMfa4aa8728379a06aebb17d269818bdce",
+     "attachments": [],
+     "body": "It definitely doesn't. It's fairly secluded. That main st doesnt even connect to hwy 9. All of that is blocked off. If i see anything else I'll let you know.",
+     "contentType": "text/plain",
+     "dateAdded": "2026-12-26T21:48:54.961Z",
+     "dateUpdated": "2026-12-26T21:48:54.961Z",
+     "direction": "inbound",
+     "from": "+17373525291",
+     "id": "cmuauKDfTxwkLiIxyLd9",
+     "messageType": "TYPE_SMS",
+     "source": "app",
+     "status": "delivered",
+     "to": "+18323451435",
+     "type": 2
+    },
     {
      "altId": "SMb87e1951fa83e9130ae3317c599fd8db",
      "attachments": [],
@@ -675,246 +546,6 @@
      "body": "SMS bot, possible future deal: Agent has no single-family now; duplex in Killeen (skipped, multifamily). She'll keep an eye out and add me to her investor group. Withheld last name until an offer goes out."
     }
    ]
-  },
-  {
-   "id": "3A9F4y",
-   "name": "amanda hayden",
-   "city": "Hernando",
-   "state": "MS",
-   "tags": [
-    "apify-daily-lead"
-   ],
-   "dnd": null,
-   "dndSettings": null,
-   "messages": [
-    {
-     "altId": "SMb72aa981c6b7cbadadb16ba0c7841db8",
-     "attachments": [],
-     "body": "let me know",
-     "contentType": "text/plain",
-     "dateAdded": "2026-11-12T23:37:38.880Z",
-     "dateUpdated": "2026-11-12T23:37:59.118Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "G0grIzQAt3BExPknWz7E",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+16629109925",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SMe6e96b085c605f3d9d62ae4106129ed3",
-     "attachments": [],
-     "body": "Hey AMANDA, my name is Zack. I am in an investor here in Hernando looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-11-12T20:37:37.389Z",
-     "dateUpdated": "2026-11-12T20:38:30.663Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "YorRnvFxaWPsnWOJDHm9",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+16629109925",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    }
-   ],
-   "notes": []
-  },
-  {
-   "id": "y0I89C",
-   "name": "bailey hayden",
-   "city": "Wichita",
-   "state": "KS",
-   "tags": [
-    "apify-daily-lead"
-   ],
-   "dnd": null,
-   "dndSettings": null,
-   "messages": [
-    {
-     "altId": "SMaa666b8a44f3336b463a1c2b5257e6b3",
-     "attachments": [],
-     "body": "let me know",
-     "contentType": "text/plain",
-     "dateAdded": "2026-11-06T20:03:22.826Z",
-     "dateUpdated": "2026-11-06T20:03:28.673Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "9WwfMAJsd0K5vv2XrfYV",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+13166481700",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SM71b1f855e5102a0b5cfa28f647295414",
-     "attachments": [],
-     "body": "Hey Bailey, my name is Zack. I am in an investor here in Wichita looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-11-06T17:03:21.418Z",
-     "dateUpdated": "2026-11-06T17:03:31.993Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "LoJkRxHg4TyGzTa7g8DJ",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+13166481700",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    }
-   ],
-   "notes": []
-  },
-  {
-   "id": "LemBWQ",
-   "name": "janet hayden",
-   "city": "Ellicott City",
-   "state": "MD",
-   "tags": [
-    "apify-daily-lead"
-   ],
-   "dnd": null,
-   "dndSettings": null,
-   "messages": [
-    {
-     "altId": "SM18b69c08e51277d35a03786eab82017d",
-     "attachments": [],
-     "body": "let me know",
-     "contentType": "text/plain",
-     "dateAdded": "2026-11-05T20:12:14.358Z",
-     "dateUpdated": "2026-11-05T20:12:34.940Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "Hr9EGnBrHWsOQT0Apadc",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+14109359225",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SMbf0427ee02199a1f043ff4e5d5150a50",
-     "attachments": [],
-     "body": "Hey Janet, my name is Zack. I am in an investor here in Ellicott City looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-11-05T17:12:11.765Z",
-     "dateUpdated": "2026-11-05T17:12:58.443Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "qmHOsCO766iSgAEdAPiZ",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+14109359225",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    }
-   ],
-   "notes": []
-  },
-  {
-   "id": "a1DIFH",
-   "name": "laura hayden",
-   "city": "Saranac",
-   "state": "MI",
-   "tags": [
-    "apify-daily-lead"
-   ],
-   "dnd": null,
-   "dndSettings": null,
-   "messages": [
-    {
-     "altId": "SMba43e0831f57644a4f109b30cba258a5",
-     "attachments": [],
-     "body": "let me know",
-     "contentType": "text/plain",
-     "dateAdded": "2026-11-03T20:10:50.319Z",
-     "dateUpdated": "2026-11-03T20:11:26.012Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "hbUPfkaz4qrNhwSAi26U",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+16162930507",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SM8ad341eba508ddad25ff3959e60421a7",
-     "attachments": [],
-     "body": "Hey Laura, my name is Zack. I am in an investor here in Saranac looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-11-03T17:10:48.337Z",
-     "dateUpdated": "2026-11-03T17:13:25.383Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "1bM3CpGMWgnqu1Xlr0Ab",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+16162930507",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    }
-   ],
-   "notes": []
-  },
-  {
-   "id": "PN4Pb1",
-   "name": "duane hayden",
-   "city": "Tampa",
-   "state": "FL",
-   "tags": [
-    "apify-daily-lead"
-   ],
-   "dnd": null,
-   "dndSettings": null,
-   "messages": [
-    {
-     "altId": "SMd47788f09ef3a11a255e5b0a31004548",
-     "attachments": [],
-     "body": "let me know",
-     "contentType": "text/plain",
-     "dateAdded": "2026-10-27T19:39:56.458Z",
-     "dateUpdated": "2026-10-27T19:40:09.077Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "55M0hqBFZIaSKGh5CkBH",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+18134467623",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    },
-    {
-     "altId": "SM778e634cbd9db8903ecae0d98038fbb5",
-     "attachments": [],
-     "body": "Hey Duane, my name is Zack. I am in an investor here in Tampa looking to buy some distressed homes to add into my portfolio. Do you have anything off-market, coming soon or the seller would consider an as-is offer?",
-     "contentType": "text/plain",
-     "dateAdded": "2026-10-27T16:39:55.508Z",
-     "dateUpdated": "2026-10-27T16:40:02.313Z",
-     "direction": "outbound",
-     "from": "+18323451435",
-     "id": "9H1HnKKUBM7fWJnyFWMa",
-     "messageType": "TYPE_SMS",
-     "source": "workflow",
-     "status": "delivered",
-     "to": "+18134467623",
-     "type": 2,
-     "userId": "igZ4OBnjAI86UmGLD7HQ"
-    }
-   ],
-   "notes": []
   }
  ]
 }

@@ -1,154 +1,76 @@
 {
  "matches": [
   {
-   "id": "pQiqIw",
+   "id": "JWDTN7",
    "tags": [
     "apify-daily-lead",
     "agent-replied",
-    "not-qualified",
-    "follow-up-2026-11-11",
-    "bot-seen-1794333619274"
-   ],
-   "messages": [
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2026-11-10T18:09:01.163Z"
-    },
-    {
-     "direction": "inbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2026-11-10T18:00:19.368Z"
-    },
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2026-11-10T17:59:22.270Z"
-    },
-    {
-     "direction": "inbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2026-11-10T17:52:31.588Z"
-    },
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2026-11-10T17:49:58.753Z"
-    }
-   ]
-  },
-  {
-   "id": "Xl2DrI",
-   "tags": [
-    "lucia"
+    "warm-lead",
+    "bot-seen-1798320426978",
+    "road-ok"
    ],
    "messages": [
     {
      "direction": "inbound",
-     "messageType": "TYPE_ACTIVITY_CONTACT",
-     "type": 25,
-     "status": null,
-     "dateAdded": "2025-12-17T21:20:58.202Z"
+     "messageType": "TYPE_SMS",
+     "type": 2,
+     "status": "delivered",
+     "dateAdded": "2026-12-26T21:49:32.586Z"
     },
     {
      "direction": "inbound",
      "messageType": "TYPE_SMS",
      "type": 2,
      "status": "delivered",
-     "dateAdded": "2025-12-17T21:20:57.477Z"
+     "dateAdded": "2026-12-26T21:48:54.961Z"
     },
     {
      "direction": "outbound",
      "messageType": "TYPE_SMS",
      "type": 2,
      "status": "delivered",
-     "dateAdded": "2025-12-17T21:20:09.000Z"
+     "dateAdded": "2026-12-26T21:40:29.543Z"
+    },
+    {
+     "direction": "inbound",
+     "messageType": "TYPE_SMS",
+     "type": 2,
+     "status": "delivered",
+     "dateAdded": "2026-12-26T21:40:08.442Z"
     },
     {
      "direction": "outbound",
      "messageType": "TYPE_SMS",
      "type": 2,
      "status": "delivered",
-     "dateAdded": "2025-12-17T19:20:07.000Z"
-    },
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_ACTIVITY_OPPORTUNITY",
-     "type": 28,
-     "status": null,
-     "dateAdded": "2025-12-17T19:20:06.452Z"
-    }
-   ]
-  },
-  {
-   "id": "GotekG",
-   "tags": [
-    "lucia"
-   ],
-   "messages": [
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2024-02-25T16:52:04.000Z"
-    },
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "failed",
-     "dateAdded": "2024-02-22T16:52:02.000Z"
-    },
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2024-02-21T16:52:00.000Z"
-    },
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_ACTIVITY_OPPORTUNITY",
-     "type": 28,
-     "status": null,
-     "dateAdded": "2024-02-21T14:51:59.142Z"
-    },
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2024-02-21T14:51:59.000Z"
+     "dateAdded": "2026-12-26T21:35:02.932Z"
     }
    ]
   }
  ],
- "probed": "pQiqIw",
- "status": 200,
- "body": "ok",
- "seconds": 0.8,
+ "probed": "JWDTN7",
+ "status": "no answer",
+ "body": "The read operation timed out",
+ "seconds": 120.1,
  "notes": [
   {
-   "at": "2026-11-10T17:50:06.951Z",
-   "body": "SMS bot, did not qualify: Both 2436 Thomas Ave ($100k) and 8300 4th Ave N ($87k) are actively listed on the MLS, so passed. Asked once about off-market sellers."
+   "at": "2026-12-26T21:40:35.854Z",
+   "body": "SMS bot, did not qualify: NOT QUALIFIED: 105 January St, Copperas Cove TX. Previously passed on busy-road location. Short sale, payoff $350k, agent suggested ~$230k, 4-day window, occupied."
+  },
+  {
+   "at": "2026-12-26T21:35:09.917Z",
+   "body": "SMS bot, did not qualify: On a busy road (North Main Street), Zack passes on those. QUALIFIED: 105 January St, Copperas Cove TX. Zestimate $327,300, agent suggests $230k (70%), payoff $350k, off-market short sale, 2,681 sqft 3 bath built 1990, occupied, floors/patching/cabinets needed. Foreclosure in about 4 days; needs lender approval. Agent represents the seller directly."
+  },
+  {
+   "at": "2026-12-04T18:41:00.974Z",
+   "body": "SMS bot, possible future deal: Agent has no single-family now; duplex in Killeen (skipped, multifamily). She'll keep an eye out and add me to her investor group. Withheld last name until an offer goes out."
   }
  ],
  "tags_now": [
   "apify-daily-lead",
   "agent-replied",
-  "not-qualified",
-  "follow-up-2026-11-11",
-  "bot-seen-1794333619274"
+  "warm-lead",
+  "bot-seen-1798320426978",
+  "road-ok"
  ]
 }

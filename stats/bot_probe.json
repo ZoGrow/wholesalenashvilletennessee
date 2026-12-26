@@ -6,10 +6,19 @@
     "apify-daily-lead",
     "agent-replied",
     "warm-lead",
-    "bot-seen-1798320426978",
-    "road-ok"
+    "road-ok",
+    "hot-lead",
+    "qualified-lead",
+    "bot-seen-1798321772530"
    ],
    "messages": [
+    {
+     "direction": "outbound",
+     "messageType": "TYPE_SMS",
+     "type": 2,
+     "status": "delivered",
+     "dateAdded": "2026-12-26T21:56:02.264Z"
+    },
     {
      "direction": "inbound",
      "messageType": "TYPE_SMS",
@@ -37,22 +46,23 @@
      "type": 2,
      "status": "delivered",
      "dateAdded": "2026-12-26T21:40:08.442Z"
-    },
-    {
-     "direction": "outbound",
-     "messageType": "TYPE_SMS",
-     "type": 2,
-     "status": "delivered",
-     "dateAdded": "2026-12-26T21:35:02.932Z"
     }
    ]
   }
  ],
  "probed": "JWDTN7",
- "status": "no answer",
- "body": "The read operation timed out",
- "seconds": 120.1,
+ "status": 200,
+ "body": "ok",
+ "seconds": 0.7,
  "notes": [
+  {
+   "at": "2026-12-26T21:56:09.546Z",
+   "body": "\ud83c\udfe0 New qualified lead\n105 January St, Copperas Cove, TX 76522\n\ud83d\udd17 <https://www.zillow.com/homedetails/105-January-St-Copperas-Cove-TX-76522/78800333zpid/|Click here to view on Zillow>\n\n\ud83d\udcb0 Asking: $230,000 (agent suggested; seller payoff $350k, short sale)\n\ud83d\udcca Zestimate: $327,300 (asking is 70%)\n\ud83d\udccd Status: Off-market\n\n\ud83d\udd27 Condition: Photos: exterior fine, newer roof, vinyl plank floors lifting/gapping, kitchen missing lower cabinets, wall patching needed, cluttered. Agent: floors, wall patching, lower cabinets.\n\ud83c\udfe1 Property: unknown beds / 3 baths / 2,681 sqft \u00b7 built 1990 \u00b7 Occupied\n\n\ud83d\ude4b Seller: Seller ups"
+  },
+  {
+   "at": "2026-12-26T21:56:09.226Z",
+   "body": "SMS bot handoff: QUALIFIED. 105 January St, Copperas Cove TX. Zestimate $327,300, agent suggested $230k (~70%), off-market, 2,681 sqft, 3 bath, built 1990, occupied. Floors, patching and lower cabinets needed. Short sale, payoff $350k, about 4 days before foreclosure. Needs lender approval. Earlier passed over a road concern, but Zack checked and the location is fine."
+  },
   {
    "at": "2026-12-26T21:40:35.854Z",
    "body": "SMS bot, did not qualify: NOT QUALIFIED: 105 January St, Copperas Cove TX. Previously passed on busy-road location. Short sale, payoff $350k, agent suggested ~$230k, 4-day window, occupied."
@@ -70,7 +80,9 @@
   "apify-daily-lead",
   "agent-replied",
   "warm-lead",
-  "bot-seen-1798320426978",
-  "road-ok"
+  "road-ok",
+  "hot-lead",
+  "qualified-lead",
+  "bot-seen-1798321772530"
  ]
 }

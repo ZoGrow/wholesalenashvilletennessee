@@ -450,7 +450,10 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
   const stale = tags.filter((t) => t.startsWith(FOLLOW_UP_PREFIX) || t.startsWith(CHECKED_IN_TAG));
   if (stale.length) await ghl(env, `/contacts/${contactId}/tags`, "DELETE", { tags: stale });
 
-  let decision = await nextReply(thread, contact, env);
+  // Zack 2026-12-26 (Hayden, 105 January St Copperas Cove: Zillow's pin sat 11 m from N Main St, "isn't on a
+  // busy road"): GHL tag road-ok = Zack checked the map himself. Skip the busy-road check and pick the deal back up.
+  const roadOk = tags.includes(ROAD_OK_TAG);
+  let decision = await nextReply(thread, contact, env, false, "", roadOk ? ROAD_OK_FIX : "");
   if (!decision) return true;
   applyDealRules(decision, contactId, env);
   // Zack 2026-11-12: "don't ever send leads to Slack without a listing address". No house number and
@@ -513,7 +516,7 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
           decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's a bit too far out for my buyers, but if you have anything off-market inside an established neighborhood, I'd love to see it.";
       }
     }
-    if (decision.deal === "qualified") {
+    if (decision.deal === "qualified" && !roadOk) {
       // Zack 2026-12-19 (main-road leads still got through): when the map can't be read, the card still goes
       // but says so, and the offer is NOT auto-sent, so a busy-road house never gets an offer on its own.
       const lead0: any = decision.lead;
@@ -1074,6 +1077,9 @@ const REPLY_FORMAT = {
     additionalProperties: false,
   },
 };
+
+const ROAD_OK_TAG = "road-ok";
+const ROAD_OK_FIX = "Zack checked the map himself: this house is NOT on a busy road. If we passed on it earlier because of a busy or main road, own it briefly (we took another look and the location is fine, my mistake), then keep working the deal as normal. Do not mention busy roads otherwise.";
 
 async function nextReply(
   thread: Sms[], contact: Record<string, any>, env: Env, checkIn = false, blocked = "", fix = "",

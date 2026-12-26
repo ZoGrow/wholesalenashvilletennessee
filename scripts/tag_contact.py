@@ -5,9 +5,10 @@ import json, os, sys, urllib.parse, urllib.request
 H = {"Authorization": f"Bearer {os.environ['GHL_TOKEN']}", "Version": "2021-07-28", "Accept": "application/json",
      "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
 GHL, loc = "https://services.leadconnectorhq.com", os.environ["GHL_LOCATION_ID"]
-q = urllib.parse.urlencode({"locationId": loc, "query": sys.argv[1], "limit": 5})
+query, _, suffix = sys.argv[1].partition("#")  # "name#abc123" picks the contact whose id ends in abc123
+q = urllib.parse.urlencode({"locationId": loc, "query": query, "limit": 10})
 contacts = json.load(urllib.request.urlopen(urllib.request.Request(f"{GHL}/contacts/?{q}", headers=H)))["contacts"]
-c = next((c for c in contacts if "apify-daily-lead" in (c.get("tags") or [])), None)
+c = next((c for c in contacts if "apify-daily-lead" in (c.get("tags") or []) and c["id"].endswith(suffix)), None)
 if not c:
     sys.exit(f"no outreach contact matches {sys.argv[1]!r}")
 tags = [t.strip() for t in sys.argv[2].split(",") if t.strip()]

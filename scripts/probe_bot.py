@@ -2,13 +2,14 @@
 and save how it answered (status, time, body) to stats/bot_probe.json."""
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
-query, url = sys.argv[1], open("sms-bot/deployed_url.txt").read().strip()
+query, _, suffix = sys.argv[1].partition("#")  # "name#abc123" = contact id ending in abc123
+url = open("sms-bot/deployed_url.txt").read().strip()
 H = {"Authorization": f"Bearer {os.environ['GHL_TOKEN']}", "Version": "2021-07-28",
      "Accept": "application/json", "User-Agent": "Mozilla/5.0"}
 GHL = "https://services.leadconnectorhq.com"
 get = lambda path: json.load(urllib.request.urlopen(urllib.request.Request(GHL + path, headers=H)))
 loc = os.environ["GHL_LOCATION_ID"]
-contacts = get(f"/contacts/?{urllib.parse.urlencode({'locationId': loc, 'query': query, 'limit': 10})}")["contacts"]
+contacts = [c for c in get(f"/contacts/?{urllib.parse.urlencode({'locationId': loc, 'query': query, 'limit': 10})}")["contacts"] if c["id"].endswith(suffix)]
 out = {"matches": []}
 best = None
 for c in contacts:

@@ -1,26 +1,35 @@
 [
  {
-  "at": 1796425406573,
+  "at": 1798322246597,
   "outcome": "ok",
   "trigger": "*/3 * * * *",
   "logs": [],
   "errors": []
  },
  {
-  "at": 1796425409446,
+  "at": 1798322249426,
   "outcome": "ok",
   "trigger": "* * * * *",
   "logs": [
-   "slack poll {\"auto\":[],\"cards\":246,\"active\":1,\"sent\":[]}"
+   "slack poll {\"auto\":[],\"cards\":104,\"active\":0,\"sent\":[]}"
   ],
   "errors": []
  },
  {
-  "at": 1796425469515,
+  "at": 1798322309470,
   "outcome": "ok",
   "trigger": "* * * * *",
   "logs": [
-   "slack poll {\"auto\":[],\"cards\":246,\"active\":1,\"sent\":[]}"
+   "slack poll {\"auto\":[],\"cards\":104,\"active\":0,\"sent\":[]}"
+  ],
+  "errors": []
+ },
+ {
+  "at": 1798322369495,
+  "outcome": "ok",
+  "trigger": "* * * * *",
+  "logs": [
+   "slack poll {\"auto\":[],\"cards\":104,\"active\":0,\"sent\":[]}"
   ],
   "errors": []
  }

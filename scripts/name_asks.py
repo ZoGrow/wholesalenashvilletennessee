@@ -28,7 +28,13 @@ def when(v):
     if isinstance(v, (int, float)): return datetime.fromtimestamp(v / 1000, tz=timezone.utc)
     return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
 
-out = {"days": DAYS, "agents_replied": 0, "asked": 0, "kept_talking": 0, "went_quiet": 0, "outcomes": Counter(), "rows": []}
+START = time.time()
+seen = 0
+def save():
+    os.makedirs("stats", exist_ok=True)
+    json.dump({**out, "outcomes": dict(out["outcomes"])}, open("stats/name_asks.json", "w"), indent=1)
+
+out = {"days": DAYS, "checked_back_to": None, "finished": False, "agents_replied": 0, "asked": 0, "kept_talking": 0, "went_quiet": 0, "outcomes": Counter(), "rows": []}
 after, done = None, False
 while not done:
     q = {"locationId": loc, "limit": 100, "sortBy": "last_message_date", "sort": "desc"}
@@ -37,6 +43,9 @@ while not done:
     if not convs: break
     for c in convs:
         if when(c.get("lastMessageDate") or 0) < since: done = True; break
+        if time.time() - START > 130 * 60: done = True; break  # leave time to save before the job limit
+        seen += 1
+        if seen % 200 == 0: out["checked_back_to"] = str(when(c.get("lastMessageDate") or 0))[:16]; save()
         m = get(f"/conversations/{c['id']}/messages?limit=80").get("messages", {})
         ms = sorted([x for x in (m.get("messages", []) if isinstance(m, dict) else m)
                      if x.get("messageType") == "TYPE_SMS" or x.get("type") == 2], key=lambda x: x["dateAdded"])
@@ -61,7 +70,6 @@ while not done:
     if done: break
     after = convs[-1].get("lastMessageDate")
     if not after: break
-out["outcomes"] = dict(out["outcomes"])
-os.makedirs("stats", exist_ok=True)
-json.dump(out, open("stats/name_asks.json", "w"), indent=1)
+out["finished"] = time.time() - START <= 130 * 60
+save()
 print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))

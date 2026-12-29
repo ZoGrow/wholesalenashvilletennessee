@@ -1,0 +1,31 @@
+name: Who-are-you asks (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back (default 45)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Who-are-you asks (read-only)
+        env:
+          GHL_TOKEN: ${{ secrets.GHL_TOKEN }}
+          GHL_LOCATION_ID: ${{ secrets.GHL_LOCATION_ID }}
+          DAYS: ${{ inputs.days }}
+        run: python scripts/name_asks.py "$DAYS"
+      - name: Who-are-you asks (read-only)
+        run: |
+          git config user.name "lead-pipeline"
+          git config user.email "lead-pipeline@users.noreply.github.com"
+          git add stats/name_asks.json
+          git commit -m "Name asks" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main

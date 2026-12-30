@@ -14,6 +14,7 @@ GHL, loc = "https://services.leadconnectorhq.com", os.environ["GHL_LOCATION_ID"]
 MODE, LIMIT = os.environ.get("MODE", "count"), int(os.environ.get("LIMIT", "100"))
 LIMIT_ERR = "opt-out/error limit"  # only resend texts blocked by the account limit, not bad numbers
 SINCE = (datetime.now(timezone.utc) - timedelta(days=int(os.environ.get("DAYS", "3")))).isoformat()
+ADDED_SINCE = (datetime.now(timezone.utc) - timedelta(days=int(os.environ.get("DAYS", "3")) + 7)).strftime("%Y-%m-%dT%H:%M:%S")
 SKIP = {"opted-out", "dnd-skipped", "hot-lead", "bot-off", "agent-replied", "qualified-lead", "not-qualified"}
 
 def call(method, path, body=None):
@@ -48,6 +49,10 @@ while True:
     if after: body["searchAfter"] = after
     batch = call("POST", "/contacts/search", body).get("contacts", [])
     contacts += batch
+    # 2026-12-30: this used to read all ~46k outreach contacts (hours of Actions minutes a day, 0 to resend for
+    # weeks). Texts only go out in the first days after a contact is added, so stop at contacts added before the
+    # window plus a week of workflow follow-ups.
+    if batch and str(batch[-1].get("dateAdded") or "9") < ADDED_SINCE: break
     if len(batch) < 100 or not batch[-1].get("searchAfter"): break
     after = batch[-1]["searchAfter"]
 

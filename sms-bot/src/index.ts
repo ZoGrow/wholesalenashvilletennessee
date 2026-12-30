@@ -9,6 +9,7 @@ import { SYSTEM_PROMPT } from "./prompt";
 export interface Env {
   ANTHROPIC_API_KEY: string;
   AUTO_OFFERS?: string; // "on": send the opening offer by itself ~1 hour after a qualified card (Zack 2026-11-29)
+  BUSY_ROAD_CHECK?: string; // "on" = pass houses on a busy road (off since Zack 2026-12-30)
   RURAL_MIN_STREETS?: string; // "too rural" = fewer named neighborhood streets than this within 400 m (Zack 2026-12-20; default 5)
   OFF_DAYS?: string; // comma/space separated Central dates (YYYY-MM-DD) with no outbound check-ins or follow-ups
   SLACK_BOT_NAME?: string;
@@ -516,7 +517,9 @@ async function handleReply(contactId: string, env: Env, outreachOnly = false): P
           decision.reply = "Thanks for sending it over. I'm going to pass on this one since it's a bit too far out for my buyers, but if you have anything off-market inside an established neighborhood, I'd love to see it.";
       }
     }
-    if (decision.deal === "qualified" && !roadOk) {
+    // Zack 2026-12-30: "for roads don't worry about it too much now since it's harder to see" -> busy-road check off
+    // unless BUSY_ROAD_CHECK = "on".
+    if (decision.deal === "qualified" && !roadOk && env.BUSY_ROAD_CHECK === "on") {
       // Zack 2026-12-19 (main-road leads still got through): when the map can't be read, the card still goes
       // but says so, and the offer is NOT auto-sent, so a busy-road house never gets an offer on its own.
       const lead0: any = decision.lead;

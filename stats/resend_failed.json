@@ -1,24 +1,18 @@
 {
  "mode": "send",
- "tagged": 48031,
+ "tagged": 4200,
  "eligible": 0,
  "skipped": {
-  "dnd": 1642,
-  "tag agent-replied": 7089,
+  "dnd": 170,
+  "tag agent-replied": 730,
   "bad number (Error 21211 - Invali)": 1,
-  "tag opted-out": 1350,
-  "they replied": 1654,
-  "bad number (Error 30003 - Number)": 10,
-  "bad number (Error 30008 - Messag)": 1,
-  "tag dnd-skipped": 41,
-  "no messages": 12,
-  "tag not-qualified": 2,
-  "tag hot-lead": 4
+  "tag opted-out": 103,
+  "bad number (Error 30003 - Number)": 8,
+  "tag dnd-skipped": 1
  },
  "errors": {
-  "Error 30003 - Number unreachable or out of service.": 10,
-  "Error 21211 - Invalid \"To\" number format. Please check and try again.": 1,
-  "Error 30008 - Message failed due to unknown error. Retry or check Twilio logs.": 1
+  "Error 30003 - Number unreachable or out of service.": 8,
+  "Error 21211 - Invalid \"To\" number format. Please check and try again.": 1
  },
  "sent": 0,
  "delivered": 0,

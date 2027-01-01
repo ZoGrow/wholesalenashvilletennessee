@@ -11,6 +11,7 @@ export interface Env {
   AUTO_OFFERS?: string; // "on": send the opening offer by itself ~1 hour after a qualified card (Zack 2026-11-29)
   BUSY_ROAD_CHECK?: string; // "on" = pass houses on a busy road (off since Zack 2026-12-30)
   RURAL_MIN_STREETS?: string; // "too rural" = fewer named neighborhood streets than this within 400 m (Zack 2026-12-20; default 5)
+  OUTBOUND_PAUSED?: string; // "on" = no check-ins or offer follow-ups (Zack 2027-01-01)
   OFF_DAYS?: string; // comma/space separated Central dates (YYYY-MM-DD) with no outbound check-ins or follow-ups
   SLACK_BOT_NAME?: string;
   SLACK_WEBHOOK_URL?: string; // optional: qualified leads are posted to this Slack channel
@@ -112,6 +113,9 @@ export default {
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     const outbound = event.cron !== SLACK_CRON && event.cron !== SWEEP_CRON; // check-ins and offer follow-ups
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+    // Zack 2027-01-01 "stop outreach in general for now": OUTBOUND_PAUSED=on stops check-ins and offer nudges
+    // (Iris still answers agents who text in).
+    if (outbound && env.OUTBOUND_PAUSED === "on") { console.log("outbound paused"); return; }
     if (outbound && (env.OFF_DAYS || "").includes(today)) { console.log("day off, no outbound texts", today); return; }
     ctx.waitUntil(event.cron === SLACK_CRON ? pollSlackOffers(env).then((r) => console.log("slack poll", JSON.stringify(r))) : event.cron === SWEEP_CRON ? answerMissed(env)
       : event.cron === OFFER_CRON ? runOfferFollowUps(env) : runCheckIns(env));
